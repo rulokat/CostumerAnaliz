@@ -3,11 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yerel İşletme Araştırma, Kâr Planı &amp; Sunum Üretici</title>
   <title>Yerel İşletme Araştırma &amp; Kâr Planı Raporu</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -22,11 +19,9 @@
   </script>
   <style>
     body { font-family: 'Inter', sans-serif; }
-    /* Özel kaydırma çubuğu */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
-    /* Yazdırma / PDF ayarları: temiz tek/çok sayfa rapor */
     @media print {
       @page { size: portrait; margin: 14mm; }
       body {
@@ -71,11 +66,9 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
-          <span id="saveBadge" class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
-            Veriler otomatik saklanır
-          </span>
-        </div>
+        <span id="saveBadge" class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
+          Veriler otomatik saklanır
+        </span>
       </div>
 
       <!-- 3 Ana Sekme -->
@@ -85,9 +78,6 @@
         </button>
         <button type="button" data-tab="research" class="tab-btn flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:border-slate-700 hover:text-slate-200 sm:text-sm">
           2. İşletme Araştır &amp; Plan Üret
-        </button>
-        <button type="button" data-tab="presentation" class="tab-btn flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:border-slate-700 hover:text-slate-200 sm:text-sm">
-          3. Sunum &amp; Dışa Aktarma
         </button>
         <button type="button" data-tab="report" class="tab-btn flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:border-slate-700 hover:text-slate-200 sm:text-sm">
           3. Analiz Raporu &amp; PDF
@@ -111,21 +101,21 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-sm font-semibold text-white">Kendi Şirket Profilin</h2>
-                <p class="mt-0.5 text-xs text-slate-400">Sunumlarda ve teklif eşleştirmesinde kullanılacak bilgiler.</p>
+                <p class="mt-0.5 text-xs text-slate-400">Raporlarda ve teklif eşleştirmesinde kullanılacak bilgiler.</p>
               </div>
               <button id="loadSampleBtn" type="button" class="rounded-xl border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-[11px] font-semibold text-blue-300 transition hover:bg-blue-500/20">
-                Örnek Şablon Yükle
+                ETK Yazılım Yükle
               </button>
             </div>
 
             <div class="mt-4 space-y-3.5">
               <div>
                 <label for="myCompanyName" class="mb-1 block text-xs font-medium text-slate-300">Şirket / Ajans Adın *</label>
-                <input id="myCompanyName" type="text" placeholder="Örn: Dijital Rota Ajans" class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+                <input id="myCompanyName" type="text" placeholder="Örn: ETK Yazılım" class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
               </div>
               <div>
                 <label for="myCompanyDesc" class="mb-1 block text-xs font-medium text-slate-300">Kısa Açıklama / Uzmanlık Alanın</label>
-                <textarea id="myCompanyDesc" rows="3" placeholder="Örn: Yerel işletmelere web sitesi, Google Haritalar optimizasyonu ve sosyal medya yönetimi sunuyoruz." class="w-full resize-y rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm leading-relaxed text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"></textarea>
+                <textarea id="myCompanyDesc" rows="3" placeholder="Örn: Özel yazılım, otomasyon, ERP/MRP, CRM ve AI çözümleri." class="w-full resize-y rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm leading-relaxed text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"></textarea>
               </div>
             </div>
           </div>
@@ -173,171 +163,101 @@
                 <input id="useGroundingCheckbox" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-900 text-blue-600 focus:ring-blue-500" />
                 <div>
                   <label for="useGroundingCheckbox" class="block text-xs font-semibold text-blue-200">Gemini Google Search Grounding kullan</label>
-                  <p class="text-[11px] text-slate-400">Canlı internet araması yapar; hata verirse otomatik olarak grounding olmadan devam eder.</p>
+                  <p class="text-[11px] text-slate-400">Canlı arama yapar; hata verirse otomatik olarak grounding olmadan devam eder.</p>
                 </div>
               </div>
 
               <div id="nonGeminiHint" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-[11px] leading-relaxed text-amber-200">
-                Bilgi: Canlı Google Search grounding özelliği yalnızca Google Gemini seçeneğinde yerleşiktir. Bu sağlayıcıda analiz, modelin bilgisi ve senin girdiğin notlara dayanır.
+                Bilgi: Canlı Google Search grounding yalnızca Google Gemini seçeneğinde yerleşiktir. Diğer sağlayıcılarda analiz model bilgisi ve notlarınla üretilir.
               </div>
             </div>
           </div>
         </div>
 
         <!-- Sağ: Sabit Hizmet / Paket Listesi -->
-          <div class="mx-auto grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl border border-slate-800 bg-[#0d1526] p-5 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-semibold text-white">Sabit Hizmetlerim</h2>
+                <p class="mt-0.5 text-xs text-slate-400">Hedef işletmelerle eşleştirilecek hizmet veya paketler.</p>
+              </div>
+              <button id="addServiceBtn" type="button" class="rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-blue-500">
+                + Hizmet Ekle
+              </button>
+            </div>
+
+            <div id="noServicesHint" class="mt-4 hidden rounded-xl border border-dashed border-slate-800 bg-slate-950/50 p-6 text-center text-xs text-slate-400">
+              Henüz hizmet eklenmemiş. <strong>+ Hizmet Ekle</strong> ile ekleyebilir veya <strong>ETK Yazılım Yükle</strong> ile 10 kategoriyi getirebilirsin.
+            </div>
+
+            <div id="servicesContainer" class="mt-4 space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SEKME 2: İŞLETME ARAŞTIR & PLAN ÜRET                   -->
+    <!-- ===================================================== -->
+    <section id="tab-research" class="tab-panel hidden space-y-6">
+      <div class="mx-auto max-w-3xl rounded-2xl border border-slate-800 bg-[#0d1526] p-6 shadow-xl">
+        <h2 class="text-base font-bold text-white">Hedef Yerel İşletmeyi Araştır</h2>
+        <p class="mt-1 text-xs text-slate-400">
+          Web sitesi olmayan işletmeler için sadece isim ve şehir/ilçe girmen yeterli.
+        </p>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="targetName" class="mb-1 block text-xs font-medium text-slate-300">İşletme Adı *</label>
+            <input id="targetName" type="text" placeholder="Örn: Anadolu Kebap Salonu" class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label for="targetCity" class="mb-1 block text-xs font-medium text-slate-300">Şehir / İlçe *</label>
+            <input id="targetCity" type="text" placeholder="Örn: Niğde Merkez" class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label for="targetSector" class="mb-1 block text-xs font-medium text-slate-300">Sektör (Opsiyonel)</label>
+            <input id="targetSector" type="text" placeholder="Örn: Restoran, Oto Servis, Klinik" class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label for="targetNotes" class="mb-1 block text-xs font-medium text-slate-300">Ekstra Notlar (Opsiyonel)</label>
+            <input id="targetNotes" type="text" placeholder="Örn: Yoğun telefon trafiği var, stok takibi zayıf" class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-blue-500" />
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <button id="generateBtn" type="button" class="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50">
+            <span id="generateBtnText">Araştır, Kâr Planı ve Rapor Üret</span>
+          </button>
+
+          <div id="loadingBox" class="hidden items-center gap-2 text-xs text-blue-300">
+            <span class="h-4 w-4 animate-spin rounded-full border-2 border-blue-400 border-t-transparent"></span>
+            <span id="loadingSubText">Analiz hazırlanıyor...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-auto grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
         <div class="rounded-2xl border border-slate-800 bg-[#0d1526]/70 p-4">
           <div class="text-xs font-semibold text-blue-400">1. Dijital İz Araştırması</div>
-          <p class="mt-1 text-xs text-slate-400">Haritalar, Instagram ve yerel rehberlerde işletmenin mevcut görünürlüğünü analiz eder.</p>
+          <p class="mt-1 text-xs text-slate-400">Haritalar, rehberler ve sektör izlerine göre mevcut durumu özetler.</p>
         </div>
         <div class="rounded-2xl border border-slate-800 bg-[#0d1526]/70 p-4">
-          <div class="text-xs font-semibold text-indigo-400">2. Hizmet &amp; Kâr Planı</div>
-          <p class="mt-1 text-xs text-slate-400">Sabit paketlerinden en kârlı 2-3 tanesini seçip somut ROI senaryosu kurar.</p>
+          <div class="text-xs font-semibold text-indigo-400">2. Hizmet Eşleştirme</div>
+          <p class="mt-1 text-xs text-slate-400">Sabit paketlerinden en uygun 2-3 çözümü gerekçeleriyle seçer.</p>
         </div>
         <div class="rounded-2xl border border-slate-800 bg-[#0d1526]/70 p-4">
-          <div class="text-xs font-semibold text-emerald-400">3. 6 Slaytlık Satış Sunumu</div>
-          <p class="mt-1 text-xs text-slate-400">Müşteriye gönderebileceğin tek dosya HTML ve yatay PDF çıktısı üretir.</p>
           <div class="text-xs font-semibold text-emerald-400">3. PDF Analiz Raporu</div>
-          <p class="mt-1 text-xs text-slate-400">Eşleştirme, eksiklikler ve kâr planını tek tıkla PDF olarak indirmeni sağlar.</p>
+          <p class="mt-1 text-xs text-slate-400">Kâr ve ROI planını tek tıkla PDF olarak indirmeni sağlar.</p>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================== -->
-    <!-- SEKME 3: SUNUM & DIŞA AKTARMA                         -->
-    <!-- ===================================================== -->
-    <section id="tab-presentation" class="tab-panel hidden space-y-6">
-      <!-- Boş Durum -->
-      <div id="emptyPresentation" class="flex min-h-[380px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 bg-[#0d1526]/60 p-8 text-center">
-        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-800 text-blue-400">
-          <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3" />
-          </svg>
-        </div>
-        <h3 class="text-base font-semibold text-white">Henüz Bir Sunum Oluşturulmadı</h3>
-        <p class="mt-2 max-w-md text-sm text-slate-400">
-          Önce <strong class="text-slate-200">İşletme Araştır &amp; Plan Üret</strong> sekmesinden bir yerel işletme analizi başlat. Sonuçlar burada hazır olacak.
-        </p>
-        <button id="goToResearchBtn" type="button" class="mt-4 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-blue-500">
-          Araştırma Sekmesine Git
-        </button>
-      </div>
-
-      <!-- Dolu Sunum & Plan Alanı -->
-      <div id="presentationContent" class="hidden space-y-6">
-        <!-- Fallback / Grounding Bilgi Şeridi -->
-        <div id="groundingNotice" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs font-medium text-amber-200"></div>
-
-        <!-- Araştırma Özeti & Kaynaklar + Hizmet Eşleştirme + Kâr Planı -->
-        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <!-- Araştırma Özeti -->
-          <div class="rounded-2xl border border-slate-800 bg-[#0d1526] p-5 shadow-xl lg:col-span-5">
-            <h3 class="text-sm font-semibold text-white">İşletme Araştırma Özeti</h3>
-            <p id="researchSummary" class="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm"></p>
-
-            <h4 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-blue-300">Dijital Eksiklikler &amp; Fırsatlar</h4>
-            <ul id="digitalGapsList" class="mt-2 space-y-1.5 text-xs text-slate-300"></ul>
-
-            <div id="sourcesWrapper" class="mt-4 hidden border-t border-slate-800 pt-3">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Bulunan İnternet Kaynakları</div>
-              <div id="sourcesList" class="mt-2 flex flex-wrap gap-2"></div>
-            </div>
-          </div>
-
-          <!-- Önerilen Hizmet Eşleştirmesi -->
-          <div class="rounded-2xl border border-slate-800 bg-[#0d1526] p-5 shadow-xl lg:col-span-7">
-            <h3 class="text-sm font-semibold text-white">Önerilen Hizmet Eşleştirmesi</h3>
-            <p class="mt-1 text-xs text-slate-400">Sabit paketlerin arasından bu işletmeye en uygun seçimler:</p>
-            <div id="matchedServicesList" class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
-
-            <!-- Kâr & Gelir Artışı Planı -->
-            <div class="mt-5 border-t border-slate-800 pt-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-sm font-semibold text-white">Kâr &amp; Gelir Artışı Planı (ROI)</h3>
-                <span id="roiBadge" class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300"></span>
-              </div>
-              <div id="profitStepsList" class="mt-3 space-y-2"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 16:9 Slayt Görüntüleyici Kartı -->
-        <section class="rounded-2xl border border-slate-800 bg-[#0d1526] p-4 shadow-xl sm:p-5">
-          <!-- Araç Çubuğu -->
-          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span id="slideCounter" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-200">Slayt 1 / 6</span>
-              <span class="hidden text-xs text-slate-500 sm:inline">(Klavye ok tuşlarıyla gezinebilirsin)</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="toggleNotesBtn" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700">
-                Notları Gizle
-              </button>
-              <button id="fullscreenBtn" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700">
-                Tam Ekran
-              </button>
-              <button id="printBtn" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700">
-                PDF / Yazdır
-              </button>
-              <button id="downloadHtmlBtn" type="button" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-500">
-                Tek Dosya HTML İndir
-              </button>
-            </div>
-          </div>
-
-          <!-- 16:9 Aktif Slayt Sahnesi -->
-          <div id="slideStage" class="relative aspect-video w-full overflow-hidden rounded-2xl border border-blue-500/20 bg-gradient-to-br from-[#0b1120] via-[#101c3a] to-[#1e1b4b] p-6 shadow-2xl sm:p-10">
-            <div class="flex h-full flex-col justify-between">
-              <div class="flex items-center justify-between gap-2">
-                <span id="slideTag" class="rounded-full border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-blue-300">
-                  Slayt
-                </span>
-                <span id="slideBrand" class="truncate text-xs font-medium text-slate-400"></span>
-              </div>
-
-              <div class="my-auto py-3">
-                <h2 id="slideTitle" class="text-xl font-extrabold tracking-tight text-white sm:text-3xl md:text-4xl"></h2>
-                <p id="slideSubtitle" class="mt-2 text-xs font-medium text-blue-200/90 sm:text-sm md:text-base"></p>
-                <ul id="slideBullets" class="mt-4 space-y-2 text-xs text-slate-200 sm:mt-5 sm:space-y-2.5 sm:text-sm md:text-base"></ul>
-              </div>
-
-              <div class="flex items-center justify-between border-t border-white/10 pt-3 text-[11px] text-slate-400">
-                <span id="slideFooterLeft">Özel Dijital Büyüme &amp; Kâr Planı</span>
-                <span id="slideFooterRight">1 / 6</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- İleri / Geri Kontrolleri -->
-          <div class="mt-3 flex items-center justify-between gap-3">
-            <button id="prevSlideBtn" type="button" class="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-700 disabled:opacity-40">
-              ← Önceki
-            </button>
-            <button id="nextSlideBtn" type="button" class="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-700 disabled:opacity-40">
-              Sonraki →
-            </button>
-          </div>
-
-          <!-- Konuşmacı Notları -->
-          <div id="speakerNoteBox" class="mt-4 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
-            <div class="mb-1 text-[11px] font-semibold uppercase tracking-wider text-blue-400">Konuşmacı Notu</div>
-            <p id="speakerNote" class="text-xs leading-relaxed text-slate-300 sm:text-sm"></p>
-          </div>
-
-          <!-- Küçük Önizlemeler (Thumbnails) -->
-          <div id="thumbnails" class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"></div>
-        </section>
-      </div>
-    </section>
-  </main>
-
-  <!-- Sadece Yazdırma / PDF için gizli alan -->
-  <div id="printContainer"></div>
     <!-- ===================================================== -->
     <!-- SEKME 3: ANALİZ RAPORU & PDF                          -->
     <!-- ===================================================== -->
     <section id="tab-report" class="tab-panel hidden space-y-6">
-      <!-- Boş Durum -->
       <div id="emptyReport" class="flex min-h-[340px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 bg-[#0d1526]/60 p-8 text-center">
         <h3 class="text-base font-semibold text-white">Henüz Bir Analiz Raporu Oluşturulmadı</h3>
         <p class="mt-2 max-w-md text-sm text-slate-400">
@@ -348,9 +268,7 @@
         </button>
       </div>
 
-      <!-- Dolu Rapor Alanı -->
       <div id="reportContent" class="hidden space-y-6">
-        <!-- Üst Aksiyon Çubuğu -->
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-[#0d1526] p-4 shadow-xl">
           <div>
             <h2 id="reportTitle" class="text-base font-bold text-white sm:text-lg">İşletme Analiz &amp; Kâr Planı</h2>
@@ -364,12 +282,9 @@
           </button>
         </div>
 
-        <!-- Grounding / Fallback Uyarı Şeridi -->
         <div id="groundingNotice" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-medium leading-relaxed text-amber-200"></div>
 
-        <!-- Araştırma Özeti & Hizmet Eşleştirme & Kâr Planı -->
         <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <!-- Araştırma Özeti -->
           <div class="rounded-2xl border border-slate-800 bg-[#0d1526] p-5 shadow-xl lg:col-span-5">
             <h3 class="text-sm font-semibold text-white">İşletme Araştırma Özeti</h3>
             <p id="researchSummary" class="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm"></p>
@@ -383,7 +298,6 @@
             </div>
           </div>
 
-          <!-- Önerilen Hizmet Eşleştirmesi & Kâr Planı -->
           <div class="rounded-2xl border border-slate-800 bg-[#0d1526] p-5 shadow-xl lg:col-span-7">
             <h3 class="text-sm font-semibold text-white">Önerilen Hizmet Eşleştirmesi</h3>
             <p class="mt-1 text-xs text-slate-400">Sabit paketlerin arasından bu işletmeye en uygun seçimler:</p>
@@ -406,34 +320,18 @@
   <div id="printReport"></div>
 
   <script>
-    // ====== Sabitler ve Sağlayıcı Varsayılanları ======
     const STORAGE_PROFILE_KEY = 'yerel_isletme_profil_v3';
     const STORAGE_AI_KEY = 'yerel_isletme_ai_config_v3';
 
     const PROVIDER_DEFAULTS = {
-      gemini: {
-        model: 'gemini-3.5-flash-lite',
-        baseUrl: '',
-      },
-      openrouter: {
-        model: 'openai/gpt-4o-mini',
-        baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
-      },
-      openai: {
-        model: 'gpt-4o-mini',
-        baseUrl: 'https://api.openai.com/v1/chat/completions',
-      },
-      groq: {
-        model: 'llama-3.3-70b-versatile',
-        baseUrl: 'https://api.groq.com/openai/v1/chat/completions',
-      },
-      custom: {
-        model: '',
-        baseUrl: '',
-      },
+      gemini: { model: 'gemini-3.5-flash-lite', baseUrl: '' },
+      openrouter: { model: 'openai/gpt-4o-mini', baseUrl: 'https://openrouter.ai/api/v1/chat/completions' },
+      openai: { model: 'gpt-4o-mini', baseUrl: 'https://api.openai.com/v1/chat/completions' },
+      groq: { model: 'llama-3.3-70b-versatile', baseUrl: 'https://api.groq.com/openai/v1/chat/completions' },
+      custom: { model: '', baseUrl: '' },
     };
 
-    let state = {
+    const state = {
       activeTab: 'profile',
       companyName: '',
       companyDesc: '',
@@ -441,23 +339,18 @@
       aiConfig: {
         provider: 'gemini',
         apiKey: '',
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.5-flash-lite',
         baseUrl: '',
         useGrounding: true,
       },
       report: null,
-      deck: null,
-      slideIndex: 0,
-      showNotes: true,
     };
 
-    // DOM Referansları
     const el = {
       toastBox: document.getElementById('toastBox'),
       tabButtons: document.querySelectorAll('.tab-btn'),
       tabPanels: document.querySelectorAll('.tab-panel'),
 
-      // Sekme 1
       myCompanyName: document.getElementById('myCompanyName'),
       myCompanyDesc: document.getElementById('myCompanyDesc'),
       providerSelect: document.getElementById('providerSelect'),
@@ -474,7 +367,6 @@
       servicesContainer: document.getElementById('servicesContainer'),
       noServicesHint: document.getElementById('noServicesHint'),
 
-      // Sekme 2
       targetName: document.getElementById('targetName'),
       targetCity: document.getElementById('targetCity'),
       targetSector: document.getElementById('targetSector'),
@@ -484,39 +376,6 @@
       loadingBox: document.getElementById('loadingBox'),
       loadingSubText: document.getElementById('loadingSubText'),
 
-      // Sekme 3
-      emptyPresentation: document.getElementById('emptyPresentation'),
-      presentationContent: document.getElementById('presentationContent'),
-      goToResearchBtn: document.getElementById('goToResearchBtn'),
-      groundingNotice: document.getElementById('groundingNotice'),
-      researchSummary: document.getElementById('researchSummary'),
-      digitalGapsList: document.getElementById('digitalGapsList'),
-      sourcesWrapper: document.getElementById('sourcesWrapper'),
-      sourcesList: document.getElementById('sourcesList'),
-      matchedServicesList: document.getElementById('matchedServicesList'),
-      roiBadge: document.getElementById('roiBadge'),
-      profitStepsList: document.getElementById('profitStepsList'),
-
-      slideCounter: document.getElementById('slideCounter'),
-      slideStage: document.getElementById('slideStage'),
-      slideTag: document.getElementById('slideTag'),
-      slideBrand: document.getElementById('slideBrand'),
-      slideTitle: document.getElementById('slideTitle'),
-      slideSubtitle: document.getElementById('slideSubtitle'),
-      slideBullets: document.getElementById('slideBullets'),
-      slideFooterLeft: document.getElementById('slideFooterLeft'),
-      slideFooterRight: document.getElementById('slideFooterRight'),
-      speakerNoteBox: document.getElementById('speakerNoteBox'),
-      speakerNote: document.getElementById('speakerNote'),
-      thumbnails: document.getElementById('thumbnails'),
-      prevSlideBtn: document.getElementById('prevSlideBtn'),
-      nextSlideBtn: document.getElementById('nextSlideBtn'),
-      toggleNotesBtn: document.getElementById('toggleNotesBtn'),
-      fullscreenBtn: document.getElementById('fullscreenBtn'),
-      printBtn: document.getElementById('printBtn'),
-      downloadHtmlBtn: document.getElementById('downloadHtmlBtn'),
-      printContainer: document.getElementById('printContainer'),
-      // Sekme 3 (Analiz Raporu & PDF)
       emptyReport: document.getElementById('emptyReport'),
       reportContent: document.getElementById('reportContent'),
       goToResearchBtn: document.getElementById('goToResearchBtn'),
@@ -534,7 +393,6 @@
       printReport: document.getElementById('printReport'),
     };
 
-    // ====== Yardımcı Fonksiyonlar ======
     function showToast(message, type = 'info') {
       const styles = {
         info: 'border-blue-500/40 bg-blue-500/15 text-blue-200',
@@ -546,7 +404,7 @@
       el.toastBox.textContent = message;
       el.toastBox.classList.remove('hidden');
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.toastBox.classList.add('hidden'), 6000);
+      showToast._timer = setTimeout(() => el.toastBox.classList.add('hidden'), 6500);
     }
 
     function escapeHtml(str) {
@@ -571,12 +429,9 @@
       });
     }
 
-    el.tabButtons.forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
+    el.tabButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     el.goToResearchBtn.addEventListener('click', () => switchTab('research'));
 
-    // ====== LocalStorage Yükleme / Kaydetme ======
     function syncAiUi() {
       const p = state.aiConfig.provider;
       const isGemini = p === 'gemini';
@@ -599,107 +454,6 @@
       }
     }
 
-    function loadStorage() {
-      try {
-        const savedProfile = localStorage.getItem(STORAGE_PROFILE_KEY);
-        if (savedProfile) {
-          const parsed = JSON.parse(savedProfile);
-          state.companyName = parsed.companyName || '';
-          state.companyDesc = parsed.companyDesc || '';
-          state.services = Array.isArray(parsed.services) ? parsed.services : [];
-        }
-        const savedAi = localStorage.getItem(STORAGE_AI_KEY);
-        if (savedAi) {
-          const parsedAi = JSON.parse(savedAi);
-          if (parsedAi.model === 'gemini-2.5-flash') {
-            parsedAi.model = 'gemini-3.5-flash-lite';
-          }
-          state.aiConfig = {
-            ...state.aiConfig,
-            ...parsedAi,
-          };
-        }
-      } catch (err) {
-        console.warn('LocalStorage okuma hatası:', err);
-      }
-
-      // İlk açılışta profil boşsa ETK Yazılım şablonunu otomatik yükle
-      if (!state.companyName && state.services.length === 0) {
-        applyEtkYazilimTemplate(false);
-      } else {
-        el.myCompanyName.value = state.companyName;
-        el.myCompanyDesc.value = state.companyDesc;
-        syncAiUi();
-        renderServices();
-      }
-    }
-
-    // ETK Yazılım (https://etkyazilim.com/) hazır şirket ve hizmet şablonu
-    function applyEtkYazilimTemplate(notify = true) {
-      state.companyName = 'ETK Yazılım';
-      state.companyDesc = '20+ yıllık teknoloji ve saha deneyimiyle özel yazılım, otomasyon, ERP/MRP, CRM, POS, AI sekreter, e-ticaret, mobil uygulama, IoT ve kamera/güvenlik sistemleri sunan kurumsal yazılım ve dijital dönüşüm firması. (Niğde Merkez | 0543 545 69 04 | info@etkyazilim.com | https://etkyazilim.com/)';
-      state.services = [
-        {
-          name: 'Özel Yazılım',
-          price: 'Teklif Alın',
-          benefit: 'İşletmenin gerçek iş süreçlerine özel web, masaüstü ve mobil uygulamalar geliştirerek hazır kalıpların dışına çıkıp verimlilik sağlar.'
-        },
-        {
-          name: 'Fabrika & Üretim Otomasyonu',
-          price: 'Teklif Alın',
-          benefit: 'PLC, SCADA, HMI ve üretim süreçlerinin dijitalleşmesini sağlayarak hata oranını düşürür ve üretim verimliliğini artırır.'
-        },
-        {
-          name: 'ERP / MRP Sistemleri',
-          price: 'Teklif Alın',
-          benefit: 'Stok, üretim, satın alma ve kaynak planlamasını tek merkezden yöneterek maliyetleri kontrol altına alır ve kayıpları önler.'
-        },
-        {
-          name: 'CRM Çözümleri',
-          price: 'Teklif Alın',
-          benefit: 'Müşteri, satış, teklif ve fırsat yönetimini dijitalleştirerek takip kaçırmayı önler ve satış dönüşüm oranını yükseltir.'
-        },
-        {
-          name: 'POS / Hızlı Satış',
-          price: 'Teklif Alın',
-          benefit: 'Perakende ve restoranlar için hızlı satış, adisyon ve kasa yönetimi sağlayarak kasa kuyruklarını azaltır ve stok takibini anlık yapar.'
-        },
-        {
-          name: 'WhatsApp & Telegram AI Sekreter',
-          price: 'Teklif Alın',
-          benefit: '7/24 müşteri mesajlarını karşılar; randevu, rezervasyon, sipariş, ürün bilgisi ve teknik servis taleplerini otomatik yönetir.'
-        },
-        {
-          name: 'E-Ticaret & Pazaryeri',
-          price: 'Teklif Alın',
-          benefit: 'Pazaryeri, stok ve sipariş entegrasyonlarıyla 7/24 online satış ve mağaza dışına taşan yeni gelir kanalı oluşturur.'
-        },
-        {
-          name: 'Mobil Uygulamalar',
-          price: 'Teklif Alın',
-          benefit: 'iOS ve Android için kullanıcı dostu uygulamalarla sadık müşteri kitlesi oluşturur ve tekrar satışları artırır.'
-        },
-        {
-          name: 'IoT Çözümleri',
-          price: 'Teklif Alın',
-          benefit: 'Sensör, cihaz ve saha verilerini merkezi sisteme bağlayarak anlık izleme, erken uyarı ve uzaktan kontrol imkanı sunar.'
-        },
-        {
-          name: 'Kamera & Güvenlik Sistemleri',
-          price: 'Teklif Alın',
-          benefit: 'IP kamera, NVR, uzaktan izleme, geçiş kontrol ve alarm çözümleriyle işletme güvenliğini ve saha denetimini sağlar.'
-        }
-      ];
-      el.myCompanyName.value = state.companyName;
-      el.myCompanyDesc.value = state.companyDesc;
-      saveProfile();
-      syncAiUi();
-      renderServices();
-      if (notify) {
-        showToast('ETK Yazılım 10 hizmet kategorisinin tamamı yüklendi!', 'success');
-      }
-    }
-
     function saveProfile() {
       try {
         localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify({
@@ -712,34 +466,67 @@
       }
     }
 
-    el.myCompanyName.addEventListener('input', () => {
-      state.companyName = el.myCompanyName.value;
+    function applyEtkYazilimTemplate(notify = true) {
+      state.companyName = 'ETK Yazılım';
+      state.companyDesc = '20+ yıllık teknoloji ve saha deneyimiyle özel yazılım, otomasyon, ERP/MRP, CRM, POS, AI sekreter, e-ticaret, mobil uygulama, IoT ve kamera/güvenlik sistemleri sunan kurumsal yazılım ve dijital dönüşüm firması. (Niğde Merkez | 0543 545 69 04 | info@etkyazilim.com | https://etkyazilim.com/)';
+      state.services = [
+        { name: 'Özel Yazılım', price: 'Teklif Alın', benefit: 'İşletmenin gerçek iş süreçlerine özel web, masaüstü ve mobil uygulamalar geliştirir.' },
+        { name: 'Fabrika & Üretim Otomasyonu', price: 'Teklif Alın', benefit: 'PLC, SCADA, HMI ve üretim süreçlerinin dijitalleşmesiyle hata oranını düşürür.' },
+        { name: 'ERP / MRP Sistemleri', price: 'Teklif Alın', benefit: 'Stok, üretim, satın alma ve kaynak planlamasını tek merkezden yönetir.' },
+        { name: 'CRM Çözümleri', price: 'Teklif Alın', benefit: 'Müşteri, satış, teklif ve fırsat yönetimini dijitalleştirerek dönüşümü artırır.' },
+        { name: 'POS / Hızlı Satış', price: 'Teklif Alın', benefit: 'Perakende ve restoranlar için hızlı satış, adisyon ve anlık stok takibi sağlar.' },
+        { name: 'WhatsApp & Telegram AI Sekreter', price: 'Teklif Alın', benefit: '7/24 mesajları karşılar; randevu, sipariş ve servis taleplerini otomatik yönetir.' },
+        { name: 'E-Ticaret & Pazaryeri', price: 'Teklif Alın', benefit: 'Pazaryeri, stok ve sipariş entegrasyonlarıyla 7/24 online satış kanalı açar.' },
+        { name: 'Mobil Uygulamalar', price: 'Teklif Alın', benefit: 'iOS ve Android uygulamalarla sadık müşteri kitlesi ve tekrar satış oluşturur.' },
+        { name: 'IoT Çözümleri', price: 'Teklif Alın', benefit: 'Sensör, cihaz ve saha verilerini merkezi sisteme bağlayarak anlık izleme sunar.' },
+        { name: 'Kamera & Güvenlik Sistemleri', price: 'Teklif Alın', benefit: 'IP kamera, NVR, uzaktan izleme, geçiş kontrol ve alarm çözümleri sunar.' },
+      ];
+      el.myCompanyName.value = state.companyName;
+      el.myCompanyDesc.value = state.companyDesc;
       saveProfile();
-    });
-    el.myCompanyDesc.addEventListener('input', () => {
-      state.companyDesc = el.myCompanyDesc.value;
-      saveProfile();
-    });
+      syncAiUi();
+      renderServices();
+      if (notify) showToast('ETK Yazılım 10 hizmet kategorisinin tamamı yüklendi.', 'success');
+    }
 
-    // Manuel "+ Hizmet Ekle" butonu tamiri
+    function loadStorage() {
+      try {
+        const savedProfile = localStorage.getItem(STORAGE_PROFILE_KEY);
+        if (savedProfile) {
+          const parsed = JSON.parse(savedProfile);
+          state.companyName = parsed.companyName || '';
+          state.companyDesc = parsed.companyDesc || '';
+          state.services = Array.isArray(parsed.services) ? parsed.services : [];
+        }
+        const savedAi = localStorage.getItem(STORAGE_AI_KEY);
+        if (savedAi) {
+          const parsedAi = JSON.parse(savedAi);
+          if (parsedAi.model === 'gemini-2.5-flash') parsedAi.model = 'gemini-3.5-flash-lite';
+          state.aiConfig = { ...state.aiConfig, ...parsedAi };
+        }
+      } catch (err) {
+        console.warn('LocalStorage okuma hatası:', err);
+      }
+
+      if (!state.companyName && state.services.length === 0) {
+        applyEtkYazilimTemplate(false);
+      } else {
+        el.myCompanyName.value = state.companyName;
+        el.myCompanyDesc.value = state.companyDesc;
+        syncAiUi();
+        renderServices();
+      }
+    }
+
+    el.myCompanyName.addEventListener('input', () => { state.companyName = el.myCompanyName.value; saveProfile(); });
+    el.myCompanyDesc.addEventListener('input', () => { state.companyDesc = el.myCompanyDesc.value; saveProfile(); });
+    el.loadSampleBtn.addEventListener('click', () => applyEtkYazilimTemplate(true));
+
     el.addServiceBtn.addEventListener('click', () => {
-      state.services.push({
-        name: '',
-        price: '',
-        benefit: ''
-      });
+      state.services.push({ name: '', price: '', benefit: '' });
       saveProfile();
       renderServices();
-      showToast('Yeni hizmet satırı eklendi. Bilgileri doldurabilirsin.', 'info');
-    });
-
-    // "Örnek Şablon Yükle" butonu -> ETK Yazılım şablonunu yükler
-    el.loadSampleBtn.addEventListener('click', () => {
-      applyEtkYazilimTemplate(true);
-    });
-    el.myCompanyDesc.addEventListener('input', () => {
-      state.companyDesc = el.myCompanyDesc.value;
-      saveProfile();
+      showToast('Yeni hizmet satırı eklendi.', 'info');
     });
 
     el.providerSelect.addEventListener('change', () => {
@@ -751,29 +538,16 @@
       syncAiUi();
       saveAiConfig();
     });
-    el.apiKeyInput.addEventListener('input', () => {
-      state.aiConfig.apiKey = el.apiKeyInput.value.trim();
-      saveAiConfig();
-    });
-    el.modelInput.addEventListener('input', () => {
-      state.aiConfig.model = el.modelInput.value.trim();
-      saveAiConfig();
-    });
-    el.baseUrlInput.addEventListener('input', () => {
-      state.aiConfig.baseUrl = el.baseUrlInput.value.trim();
-      saveAiConfig();
-    });
-    el.useGroundingCheckbox.addEventListener('change', () => {
-      state.aiConfig.useGrounding = el.useGroundingCheckbox.checked;
-      saveAiConfig();
-    });
+    el.apiKeyInput.addEventListener('input', () => { state.aiConfig.apiKey = el.apiKeyInput.value.trim(); saveAiConfig(); });
+    el.modelInput.addEventListener('input', () => { state.aiConfig.model = el.modelInput.value.trim(); saveAiConfig(); });
+    el.baseUrlInput.addEventListener('input', () => { state.aiConfig.baseUrl = el.baseUrlInput.value.trim(); saveAiConfig(); });
+    el.useGroundingCheckbox.addEventListener('change', () => { state.aiConfig.useGrounding = el.useGroundingCheckbox.checked; saveAiConfig(); });
     el.toggleApiKeyBtn.addEventListener('click', () => {
       const isPassword = el.apiKeyInput.type === 'password';
       el.apiKeyInput.type = isPassword ? 'text' : 'password';
       el.toggleApiKeyBtn.textContent = isPassword ? 'Gizle' : 'Göster';
     });
 
-    // ====== Sabit Hizmetler Yönetimi ======
     function renderServices() {
       el.noServicesHint.classList.toggle('hidden', state.services.length > 0);
       el.servicesContainer.innerHTML = state.services.map((svc, idx) => `
@@ -787,16 +561,16 @@
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div class="sm:col-span-2">
               <label class="mb-1 block text-[11px] font-medium text-slate-400">Hizmet / Paket Adı</label>
-              <input type="text" data-idx="${idx}" data-field="name" value="${escapeHtml(svc.name)}" placeholder="Örn: Kurumsal Web Sitesi Paketi" class="svc-input w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-blue-500" />
+              <input type="text" data-idx="${idx}" data-field="name" value="${escapeHtml(svc.name)}" placeholder="Örn: CRM Çözümleri" class="svc-input w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-blue-500" />
             </div>
             <div>
               <label class="mb-1 block text-[11px] font-medium text-slate-400">Fiyat / Aralık</label>
-              <input type="text" data-idx="${idx}" data-field="price" value="${escapeHtml(svc.price)}" placeholder="Örn: 18.000 TL" class="svc-input w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-blue-500" />
+              <input type="text" data-idx="${idx}" data-field="price" value="${escapeHtml(svc.price)}" placeholder="Örn: Teklif Alın" class="svc-input w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-blue-500" />
             </div>
           </div>
           <div class="mt-3">
             <label class="mb-1 block text-[11px] font-medium text-slate-400">Kapsam &amp; İşletmeye Faydası</label>
-            <textarea rows="2" data-idx="${idx}" data-field="benefit" placeholder="Örn: Google Haritalar ve arama sonuçlarında görünürlük sağlayarak yeni müşteri getirir." class="svc-input w-full resize-y rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-blue-500">${escapeHtml(svc.benefit)}</textarea>
+            <textarea rows="2" data-idx="${idx}" data-field="benefit" placeholder="İşletmeye sağlayacağı somut fayda..." class="svc-input w-full resize-y rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-blue-500">${escapeHtml(svc.benefit)}</textarea>
           </div>
         </div>
       `).join('');
@@ -804,9 +578,8 @@
       el.servicesContainer.querySelectorAll('.svc-input').forEach(input => {
         input.addEventListener('input', () => {
           const i = Number(input.dataset.idx);
-          const field = input.dataset.field;
           if (state.services[i]) {
-            state.services[i][field] = input.value;
+            state.services[i][input.dataset.field] = input.value;
             saveProfile();
           }
         });
@@ -814,8 +587,7 @@
 
       el.servicesContainer.querySelectorAll('.remove-service-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const i = Number(btn.dataset.remove);
-          state.services.splice(i, 1);
+          state.services.splice(Number(btn.dataset.remove), 1);
           saveProfile();
           renderServices();
         });
@@ -825,31 +597,19 @@
     function extractJsonFromText(rawText) {
       const cleaned = String(rawText || '').trim();
       if (!cleaned) throw new Error('Model boş yanıt döndürdü.');
-
-      // 1) Doğrudan JSON olarak dene
-      try {
-        return JSON.parse(cleaned);
-      } catch (_) {}
-
-      // 2) ```json ... ``` kod bloğu içinden çıkar
+      try { return JSON.parse(cleaned); } catch (_) {}
       const fenced = cleaned.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
       if (fenced && fenced[1]) {
-        try {
-          return JSON.parse(fenced[1].trim());
-        } catch (_) {}
+        try { return JSON.parse(fenced[1].trim()); } catch (_) {}
       }
-
-      // 3) İlk { ile son } arasını çıkar
       const firstBrace = cleaned.indexOf('{');
       const lastBrace = cleaned.lastIndexOf('}');
       if (firstBrace !== -1 && lastBrace > firstBrace) {
         return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
       }
-
-      throw new Error('Yanıt geçerli bir JSON formatında ayrıştırılamadı.');
+      throw new Error('Yanıt geçerli JSON formatında değil.');
     }
 
-    // ====== Çoklu AI Sağlayıcı Çağrıları ======
     async function requestGemini(prompt, useGrounding = true) {
       const apiKey = state.aiConfig.apiKey.trim();
       const model = state.aiConfig.model.trim() || PROVIDER_DEFAULTS.gemini.model;
@@ -857,11 +617,8 @@
 
       const payload = {
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.4,
-        },
+        generationConfig: { temperature: 0.4 },
       };
-
       if (useGrounding) {
         payload.tools = [{ google_search: {} }];
       } else {
@@ -873,7 +630,6 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-
       if (!response.ok) {
         const errBody = await response.text().catch(() => '');
         throw new Error(`Gemini API Hatası (${response.status}): ${errBody.slice(0, 180)}`);
@@ -885,10 +641,9 @@
       const { provider, apiKey, model, baseUrl } = state.aiConfig;
       const endpoint = (baseUrl || PROVIDER_DEFAULTS[provider]?.baseUrl || '').trim();
       const modelName = (model || PROVIDER_DEFAULTS[provider]?.model || '').trim();
-
-      if (!endpoint) throw new Error('Base URL / Endpoint alanı boş olamaz.');
-      if (!apiKey) throw new Error('Bu sağlayıcı için API Anahtarı girmen gerekiyor.');
-      if (!modelName) throw new Error('Model Adı alanı boş olamaz.');
+      if (!endpoint) throw new Error('Base URL / Endpoint boş olamaz.');
+      if (!apiKey) throw new Error('API Anahtarı gerekli.');
+      if (!modelName) throw new Error('Model Adı gerekli.');
 
       const headers = {
         'Content-Type': 'application/json',
@@ -896,7 +651,7 @@
       };
       if (provider === 'openrouter') {
         headers['HTTP-Referer'] = window.location.origin || 'https://localhost';
-        headers['X-Title'] = 'Yerel Isletme Arastirma & Sunum';
+        headers['X-Title'] = 'Yerel Isletme Analiz Raporu';
       }
 
       const response = await fetch(endpoint, {
@@ -911,7 +666,6 @@
           temperature: 0.4,
         }),
       });
-
       if (!response.ok) {
         const errBody = await response.text().catch(() => '');
         throw new Error(`API Hatası (${response.status}): ${errBody.slice(0, 180)}`);
@@ -928,28 +682,21 @@
       const validServices = state.services.filter(s => s.name.trim());
 
       if (!state.companyName.trim() || validServices.length === 0) {
-        showToast('Önce "Şirketim (Sabit Hizmetler)" sekmesinden şirket adını ve en az 1 hizmet ekle.', 'error');
+        showToast('Önce "Şirketim" sekmesinden şirket adını ve en az 1 hizmet ekle.', 'error');
         switchTab('profile');
         return;
       }
-      if (!targetName) {
-        showToast('Lütfen araştırılacak "İşletme Adı" alanını doldur.', 'error');
-        el.targetName.focus();
-        return;
-      }
-      if (!targetCity) {
-        showToast('Lütfen "Şehir / İlçe" alanını doldur.', 'error');
-        el.targetCity.focus();
+      if (!targetName || !targetCity) {
+        showToast('Lütfen "İşletme Adı" ve "Şehir / İlçe" alanlarını doldur.', 'error');
         return;
       }
 
       const servicesText = validServices
-        .map((s, i) => `${i + 1}. ${s.name} | Fiyat: ${s.price || 'Belirtilmedi'} | Kapsam/Fayda: ${s.benefit || '-'}`)
+        .map((s, i) => `${i + 1}. ${s.name} | Fiyat: ${s.price || 'Belirtilmedi'} | Fayda: ${s.benefit || '-'}`)
         .join('\n');
 
-      const prompt = `Sen yerel işletmeler konusunda uzman bir B2B satış stratejisti ve iş geliştirme danışmanısın.
-Aşağıdaki işletmeyi (varsa Google Haritalar, Instagram, yerel rehberler ve web üzerindeki izleriyle) araştır ve kullanıcının sabit hizmetleriyle eşleştirerek net bir Kâr Planı ve 6 slaytlık satış sunumu üret.
-Aşağıdaki işletmeyi (varsa Google Haritalar, Instagram, yerel rehberler ve web üzerindeki izleriyle) araştır ve kullanıcının sabit hizmetleriyle eşleştirerek net bir Analiz Raporu ve Kâr/ROI Planı üret.
+      const prompt = `Sen yerel işletmeler konusunda uzman bir B2B satış stratejistisin.
+Aşağıdaki işletmeyi araştır ve kullanıcının sabit hizmetleriyle eşleştirerek net bir Analiz Raporu ve Kâr/ROI Planı üret.
 
 [BENİM ŞİRKETİM]
 Ad: ${state.companyName}
@@ -963,50 +710,25 @@ ${servicesText}
 Sektör: ${targetSector || 'Belirtilmedi'}
 Ekstra Notlar: ${targetNotes || 'Belirtilmedi'}
 
-ÖNEMLİ: Yanıtını SADECE geçerli bir JSON nesnesi olarak döndür (başına veya sonuna açıklama yazma). Şema:
+Yanıtını SADECE geçerli JSON olarak döndür:
 {
-  "researchSummary": "İnternette bulunan bilgiler ve işletmenin genel dijital durumu (3-4 net cümle).",
-  "digitalPresenceNotes": ["Dijital eksiklik / fırsat 1", "Dijital eksiklik / fırsat 2", "Dijital eksiklik / fırsat 3"],
+  "researchSummary": "3-4 cümlelik özet",
+  "digitalPresenceNotes": ["Eksiklik/fırsat 1", "Eksiklik/fırsat 2", "Eksiklik/fırsat 3"],
   "matchedServices": [
     {
-      "name": "Sabit listeden seçilen hizmet adı",
+      "name": "Sabit listeden hizmet adı",
       "price": "Fiyat",
-      "why": "Bu işletme için neden en uygun hizmet?",
+      "why": "Neden uygun?",
       "expectedImpact": "Beklenen somut etki"
     }
   ],
-  "roiSummary": "Örn: Tahmini 3-4 ayda yatırım geri dönüşü",
+  "roiSummary": "Örn: Tahmini 3-4 ayda ROI",
   "roiPlan": [
-    {
-      "step": "Adım 1 başlığı",
-      "detail": "Uygulama ve tahmini müşteri/ciro artışı mantığı"
-    }
-  ],
-  "slides": [
-    {
-      "tag": "Kapak",
-      "title": "Slayt başlığı",
-      "highlight": "Kısa alt başlık / vurgu",
-      "bullets": ["Madde 1", "Madde 2", "Madde 3"],
-      "speakerNotes": "Satış temsilcisi için konuşma notu"
-    }
+    { "step": "Adım başlığı", "detail": "Kâr/ciro artışı detayı" }
   ]
-}
-
-Kurallar:
-- matchedServices alanında sabit hizmetlerden en uygun 2-3 tanesini seç.
-- roiPlan alanında somut 3-4 kâr/gelir adımı ver.
-- slides alanında tam 6 slayt olsun ve tag sırası şu şekilde olsun:
-  1) Kapak
-  2) Mevcut Dijital Durum & Fırsatlar
-  3) Önerilen Çözüm / Hizmetler
-  4) Kâr & Büyüme Planı
-  5) Uygulama Takvimi
-  6) Kapanış & Teklif`;
-- roiPlan alanında somut 3-4 kâr/gelir adımı ver.`;
+}`;
 
       el.generateBtn.disabled = true;
-      el.generateBtnText.textContent = 'Araştırılıyor...';
       el.generateBtnText.textContent = 'Analiz Ediliyor...';
       el.loadingBox.classList.remove('hidden');
       el.loadingBox.classList.add('flex');
@@ -1021,8 +743,8 @@ Kurallar:
         if (provider === 'gemini') {
           const wantGrounding = Boolean(state.aiConfig.useGrounding);
           el.loadingSubText.textContent = wantGrounding
-            ? 'Gemini + Google Search ile dijital izler taranıyor...'
-            : 'Gemini ile sektör analizi ve kâr planı hazırlanıyor...';
+            ? 'Gemini + Google Search ile araştırılıyor...'
+            : 'Gemini ile analiz hazırlanıyor...';
 
           let resultJson;
           if (wantGrounding) {
@@ -1030,14 +752,14 @@ Kurallar:
               resultJson = await requestGemini(prompt, true);
             } catch (groundingErr) {
               usedFallback = true;
-              const reason = String(groundingErr?.message || '').slice(0, 160);
+              const reason = String(groundingErr?.message || '').slice(0, 180);
               noticeText = `Google Search grounding hata verdi veya desteklenmediği için analiz genel sektör bilgisi ile oluşturuldu. (Detay: ${reason})`;
-              el.loadingSubText.textContent = 'Canlı arama yanıt vermedi; grounding olmadan devam ediliyor...';
+              el.loadingSubText.textContent = 'Grounding olmadan devam ediliyor...';
               resultJson = await requestGemini(prompt, false);
             }
           } else {
             usedFallback = true;
-            noticeText = 'Google Search grounding kapalı olduğu için analiz model bilgisi ve notlarınızla oluşturuldu.';
+            noticeText = 'Google Search grounding kapalı olduğu için analiz model bilgisi ve notlarınla oluşturuldu.';
             resultJson = await requestGemini(prompt, false);
           }
 
@@ -1051,55 +773,13 @@ Kurallar:
           }
         } else {
           usedFallback = true;
-          noticeText = `Seçili sağlayıcı (${provider.toUpperCase()}) canlı Google Search grounding desteklemediği için analiz model bilgisi ve notlarınızla oluşturuldu.`;
-          el.loadingSubText.textContent = `${provider.toUpperCase()} (${state.aiConfig.model || 'varsayılan'}) üzerinden plan üretiliyor...`;
+          noticeText = `Seçili sağlayıcı (${provider.toUpperCase()}) canlı Google Search grounding desteklemediği için analiz model bilgisi ve notlarınla oluşturuldu.`;
+          el.loadingSubText.textContent = `${provider.toUpperCase()} ile rapor üretiliyor...`;
           rawText = await requestOpenAICompatible(prompt);
         }
 
         const parsed = extractJsonFromText(rawText);
 
-        if (!parsed.slides || !Array.isArray(parsed.slides) || parsed.slides.length === 0) {
-          throw new Error('Slayt verisi eksik döndü.');
-        }
-
-        // Geriye dönük alan uyumluluğu
-        const normalizedSlides = parsed.slides.map((s, idx) => ({
-          tag: s.tag || `Slayt ${idx + 1}`,
-          title: s.title || '',
-          subtitle: s.highlight || s.subtitle || '',
-          bullets: Array.isArray(s.bullets) ? s.bullets : [],
-          speakerNote: s.speakerNotes || s.speakerNote || '',
-        }));
-
-        state.deck = {
-          researchSummary: parsed.researchSummary || '',
-          digitalGaps: parsed.digitalPresenceNotes || parsed.digitalGaps || [],
-          matchedServices: (parsed.matchedServices || []).map(m => ({
-            name: m.name || '',
-            price: m.price || '',
-            reason: m.why || m.reason || '',
-            expectedImpact: m.expectedImpact || '',
-          })),
-          roiSummary: parsed.roiSummary || 'ROI Odaklı Büyüme',
-          profitPlan: parsed.roiPlan || parsed.profitPlan || [],
-          slides: normalizedSlides,
-          myCompany: state.companyName.trim(),
-          targetName,
-          targetCity,
-          sources,
-          usedFallback,
-          noticeText,
-        };
-        state.slideIndex = 0;
-
-        renderPresentation();
-        switchTab('presentation');
-
-        if (usedFallback) {
-          showToast(noticeText, 'warning');
-        } else {
-          showToast('İşletme araştırıldı! Kâr planı ve 6 slaytlık sunum hazır.', 'success');
-        }
         state.report = {
           researchSummary: parsed.researchSummary || '',
           digitalGaps: parsed.digitalPresenceNotes || parsed.digitalGaps || [],
@@ -1123,21 +803,12 @@ Kurallar:
 
         renderReport();
         switchTab('report');
-
-        if (usedFallback) {
-          showToast(noticeText, 'warning');
-        } else {
-          showToast('İşletme analizi ve kâr planı hazır! PDF olarak indirebilirsin.', 'success');
-        }
+        showToast(usedFallback ? noticeText : 'Analiz ve kâr planı hazır! PDF olarak indirebilirsin.', usedFallback ? 'warning' : 'success');
       } catch (err) {
         console.error('Üretim hatası:', err);
-        showToast(
-          `İşlem başarısız oldu: ${err.message || 'Bilinmeyen hata'}. Lütfen "Şirketim" sekmesindeki API ayarlarını kontrol et.`,
-          'error'
-        );
+        showToast(`İşlem başarısız oldu: ${err.message || 'Bilinmeyen hata'}.`, 'error');
       } finally {
         el.generateBtn.disabled = false;
-        el.generateBtnText.textContent = 'Araştır, Kâr Planı ve Sunum Üret';
         el.generateBtnText.textContent = 'Araştır, Kâr Planı ve Rapor Üret';
         el.loadingBox.classList.add('hidden');
         el.loadingBox.classList.remove('flex');
@@ -1146,20 +817,17 @@ Kurallar:
 
     el.generateBtn.addEventListener('click', generateResearchAndPlan);
 
-    // ====== Analiz Raporu & PDF Render ======
     function renderReport() {
       if (!state.report) {
         el.emptyReport.classList.remove('hidden');
         el.reportContent.classList.add('hidden');
         return;
       }
-
       el.emptyReport.classList.add('hidden');
       el.reportContent.classList.remove('hidden');
 
       const r = state.report;
-      const loc = r.targetCity ? ` (${r.targetCity})` : '';
-      el.reportTitle.textContent = `${r.targetName}${loc} — Analiz & Kâr Planı`;
+      el.reportTitle.textContent = `${r.targetName} (${r.targetCity}) — Analiz & Kâr Planı`;
       el.reportMeta.textContent = `Hazırlayan: ${r.myCompany}${r.targetSector ? ` • Sektör: ${r.targetSector}` : ''} • ${r.createdAt || ''}`;
 
       if (r.usedFallback && r.noticeText) {
@@ -1180,7 +848,7 @@ Kurallar:
       if (r.sources && r.sources.length > 0) {
         el.sourcesWrapper.classList.remove('hidden');
         el.sourcesList.innerHTML = r.sources.slice(0, 6).map(src => `
-          <a href="${escapeHtml(src.url || src.uri)}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-blue-300 transition hover:border-blue-500">
+          <a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-blue-300 transition hover:border-blue-500">
             ${escapeHtml(src.title)} ↗
           </a>
         `).join('');
@@ -1216,12 +884,11 @@ Kurallar:
     function renderPrintReport() {
       if (!state.report) return;
       const r = state.report;
-      const loc = r.targetCity ? ` (${r.targetCity})` : '';
       el.printReport.innerHTML = `
         <div style="font-family:Inter,system-ui,sans-serif;color:#0f172a;">
           <div style="border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;">
             <div>
-              <h1 style="font-size:22px;font-weight:800;margin:0;">${escapeHtml(r.targetName)}${escapeHtml(loc)} — Analiz &amp; Kâr Planı</h1>
+              <h1 style="font-size:22px;font-weight:800;margin:0;">${escapeHtml(r.targetName)} (${escapeHtml(r.targetCity)}) — Analiz &amp; Kâr Planı</h1>
               <p style="font-size:12px;color:#475569;margin:4px 0 0;">Hazırlayan: ${escapeHtml(r.myCompany)}${r.targetSector ? ` • Sektör: ${escapeHtml(r.targetSector)}` : ''}</p>
             </div>
             <span style="font-size:11px;color:#475569;">${escapeHtml(r.createdAt || '')}</span>
@@ -1266,1372 +933,6 @@ Kurallar:
       window.print();
     });
 
-    // Başlangıç
-    loadStorage();
-    switchTab('profile');
-  </script>
-</body>
-</html><!DOCTYPE html>
-<html lang="tr" class="h-full">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yerel İşletme Araştırma, Kâr Planı &amp; Sunum Üretici</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-        }
-      }
-    };
-  </script>
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    /* Özel kaydırma çubuğu */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
-
-    /* Yazdırma / PDF ayarları: her slayt ayrı yatay sayfa */
-    @media print {
-      @page { size: landscape; margin: 0; }
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      .no-print { display: none !important; }
-      #printContainer { display: block !important; }
-      .print-slide {
-        width: 100vw;
-        height: 100vh;
-        page-break-after: always;
-        break-after: page;
-        display: flex !important;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 48px 64px;
-        box-sizing: border-box;
-        background: linear-gradient(135deg, #0b1120 0%, #172554 60%, #1e1b4b 100%) !important;
-        color: #f8fafc !important;
-      }
-    }
-    #printContainer { display: none; }
-  </style>
-</head>
-<body class="min-h-full bg-[#070b14] text-slate-100 antialiased selection:bg-indigo-500/40">
-
-  <!-- Üst Başlık ve Sekme Çubuğu -->
-  <header class="no-print sticky top-0 z-30 border-b border-slate-800/80 bg-[#070b14]/90 backdrop-blur">
-    <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 shadow-lg shadow-blue-600/25">
-            <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-            </svg>
-          </div>
-          <div>
-            <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">Yerel İşletme Araştırma &amp; Sunum</h1>
-            <p class="text-xs text-slate-400">Kâr Planı, Hizmet Eşleştirme ve Satış Slayt Stüdyosu</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <span id="saveBadge" class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300">
-            Veriler otomatik saklanır
-          </span>
-        </div>
-      </div>
-
-      <!-- 3 Ana Sekme -->
-      <nav class="mt-3 flex flex-wrap gap-2">
-        <button type="button" data-tab="profile" class="tab-btn flex items-center gap-2 rounded-xl border border-blue-500/60 bg-blue-600/20 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition sm:text-sm">
-          1. Şirketim (Sabit Hizmetler)
-        </button>
-        <button type="button" data-tab="research" class="tab-btn flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:border-slate-700 hover:text-slate-200 sm:text-sm">
-          2. İşletme Araştır &amp; Plan Üret
-        </button>
-        <button type="button" data-tab="presentation" class="tab-btn flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:border-slate-700 hover:text-slate-200 sm:text-sm">
-          3. Sunum &amp; Dışa Aktarma
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="no-print mx-auto max-w-7xl px-4 py-6 sm:px-6">
-    <!-- Bildirim / Toast Kutusu -->
-    <div id="toastBox" class="mb-5 hidden rounded-xl border px-4 py-3 text-sm font-medium"></div>
-
-    <!-- ===================================================== -->
-    <!-- SEKME 1: ŞİRKETİM (SABİT HİZMETLER)                   -->
-    <!-- ===================================================== -->
-    <section id="tab-profile" class="tab-panel">
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <!-- Sol: Şirket Bilgileri & AI Ayarları -->
-        <div class="space-y-6 lg:col-span-5">
-          <div class="rounded-2xl border border-slate-800 bg-[#0d1526] p-5 shadow-xl">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 class="text-sm font-semibold text-white">Kendi Şirket Profilin</h2>
-                <p class="mt-0.5 text-xs text-slate-400">Sunumlarda ve teklif eşleştirmesinde kullanılacak bilgiler.</p>
-              </div>
-              <button id="loadSampleBtn" type="button" class="rounded-xl border border-blue-500/40 bg-blue-500/10 px-3 py-1.5 text-[11px] font-semibold text-blue-300 transition hover:bg-blue-500/20">
-                Örnek Şablon Yükle
-              </button>
-            </div>
-
-            <div class="mt-4 space-y-3.5">
-              <div>
-                <label for="myCompanyName" class="mb-1 block text-xs font-medium text-slate-300">Şirket / Ajans Adın *</label>
-                <input id="myCompanyName" type="text" placeholder="Örn: Dijital Rota Ajans" class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
-              </div>
-              <div>
-                <label for="myCompanyDesc" class="mb-1 block text-xs font-medium text-slate-300">Kısa Açıklama / Uzmanlık Alanın</label>
-                <textarea id="myCompanyDesc" rows="3" placeholder="Örn: Yerel işletmelere web sitesi, Google Haritalar optimizasyonu ve sosyal medya yönetimi sunuyoruz." class="w-full resize-y rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm leading-relaxed text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"></textarea>
-              </div>
-            </div>
-          </div>
-
-          <!-- Çoklu AI API Ayarları Kartı -->
-          <div class="rounded-2xl border border-slate-800 bg-[#0d1526] p-5 shadow-xl">
-            <h2 class="text-sm font-semibold text-white">AI API Sağlayıcı Ayarları</h2>
-            <p class="mt-1 text-xs text-slate-400">
-              İstediğin AI sağlayıcısını seçebilirsin. Tüm ayarlar sadece tarayıcında (<code class="text-slate-300">localStorage</code>) saklanır.
-            </p>
-
-            <div class="mt-4 space-y-3.5">
-              <div>
-                <label for="providerSelect" class="mb-1 block text-xs font-medium text-slate-300">AI Sağlayıcısı</label>
-                <select id="providerSelect" class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20">
-                  <option value="gemini">Google Gemini (Canlı Arama / Grounding destekli)</option>
-                  <option value="openrouter">OpenRouter (OpenAI uyumlu)</option>
-                  <option value="openai">OpenAI</option>
-                  <option value="groq">Groq</option>
-                  <option value="custom">Özel OpenAI-Uyumlu Endpoint (Custom)</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="apiKeyInput" class="mb-1 block text-xs font-medium text-slate-300">API Anahtarı</label>
-                <div class="flex gap-2">
-                  <input id="apiKeyInput" type="password" placeholder="API anahtarını gir..." class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
-                  <button id="toggleApiKeyBtn" type="button" class="shrink-0 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-700">
-                    Göster
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label for="modelInput" class="mb-1 block text-xs font-medium text-slate-300">Model Adı</label>
-                <input id="modelInput" type="text" placeholder="Örn: gemini-2.5-flash" class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
-              </div>
-
-              <div id="baseUrlWrapper" class="hidden">
-                <label for="baseUrlInput" class="mb-1 block text-xs font-medium text-slate-300">Base URL / Endpoint</label>
-                <input id="baseUrlInput" type="text" placeholder="https://api.openai.com/v1/chat/completions" class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
-              </div>
-
-              <div id="groundingToggleWrapper" class="flex items-start gap-2.5 rounded-xl border border-blue-500/25 bg-blue-500/5 p-3">
-                <input id="useGroundingCheckbox" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-900 text-blue-600 focus:ring-blue-500" />
-                <div>
-                  <label for="useGroundingCheckbox" class="block text-xs font-semibold text-blue-200">Gemini Google Search Grounding kullan</label>
-                  <p class="text-[11px] text-slate-400">Canlı internet araması yapar; hata verirse otomatik olarak grounding olmadan devam eder.</p>
-                </div>
-              </div>
-
-              <div id="nonGeminiHint" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-[11px] leading-relaxed text-amber-200">
-                Bilgi: Canlı Google Search grounding özelliği yalnızca Google Gemini seçeneğinde yerleşiktir. Bu sağlayıcıda analiz, modelin bilgisi ve senin girdiğin notlara dayanır.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sağ: Sabit Hizmet / Paket Listesi -->
-        <div class="lg:col-span-7">
-          <div class="rounded-2xl border border-slate-800 bg-[#0d1526] p-5 shadow-xl">
-            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 class="text-sm font-semibold text-white">Sabit Hizmet &amp; Paket Listesi</h2>
-                <p class="text-xs text-slate-400">Araştırılan yerel işletmelerle otomatik eşleştirilecek hizmetlerin.</p>
-              </div>
-              <button id="addServiceBtn" type="button" class="rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-blue-500">
-                + Hizmet Ekle
-              </button>
-            </div>
-
-            <div id="servicesContainer" class="space-y-3"></div>
-
-            <div id="noServicesHint" class="hidden rounded-xl border border-dashed border-slate-700 p-6 text-center text-sm text-slate-400">
-              Henüz hizmet eklemedin. <strong class="text-slate-200">+ Hizmet Ekle</strong> veya <strong class="text-slate-200">Örnek Şablon Yükle</strong> butonuna bas.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================== -->
-    <!-- SEKME 2: İŞLETME ARAŞTIR & PLAN ÜRET                  -->
-    <!-- ===================================================== -->
-    <section id="tab-research" class="tab-panel hidden space-y-6">
-      <div class="mx-auto max-w-3xl rounded-2xl border border-slate-800 bg-[#0d1526] p-6 shadow-xl sm:p-7">
-        <div class="mb-5">
-          <h2 class="text-lg font-bold text-white">Yerel İşletme Araştır &amp; Plan Üret</h2>
-          <p class="mt-1 text-sm text-slate-400">
-            Web sitesi olmayan işletmenin sadece adını ve şehrini yaz. Sistem Google Search ile dijital izlerini araştırır, hizmetlerinle eşleştirir, kâr planını ve 6 slaytlık sunumu hazırlar.
-          </p>
-        </div>
-
-        <div class="space-y-4">
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label for="targetName" class="mb-1.5 block text-xs font-semibold text-slate-200">İşletme Adı *</label>
-              <input id="targetName" type="text" placeholder="Örn: Özcan Otomotiv / Yıldız Fırın" class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
-            </div>
-            <div>
-              <label for="targetCity" class="mb-1.5 block text-xs font-semibold text-slate-200">Şehir / İlçe *</label>
-              <input id="targetCity" type="text" placeholder="Örn: Niğde Merkez" class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
-            </div>
-          </div>
-
-          <div>
-            <label for="targetSector" class="mb-1.5 block text-xs font-semibold text-slate-200">Sektör (İsteğe Bağlı)</label>
-            <input id="targetSector" type="text" placeholder="Örn: Oto Tamir, Fırın / Pastane, Kuaför, Emlak" class="w-full rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
-          </div>
-
-          <div>
-            <label for="targetNotes" class="mb-1.5 block text-xs font-semibold text-slate-200">Ekstra Notlar (İsteğe Bağlı)</label>
-            <textarea id="targetNotes" rows="3" placeholder="Örn: Instagram sayfası var ama web sitesi yok. Yeni müşteri kazanmak istiyor." class="w-full resize-y rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-sm leading-relaxed text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"></textarea>
-          </div>
-
-          <button id="generateBtn" type="button" class="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:from-blue-500 hover:to-indigo-500 disabled:cursor-not-allowed disabled:opacity-60">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-            </svg>
-            <span id="generateBtnText">Araştır, Kâr Planı ve Sunum Üret</span>
-          </button>
-        </div>
-
-        <!-- Yükleniyor Göstergesi -->
-        <div id="loadingBox" class="mt-6 hidden flex-col items-center justify-center rounded-2xl border border-blue-500/30 bg-blue-500/5 p-6 text-center">
-          <div class="mb-3 h-9 w-9 animate-spin rounded-full border-4 border-blue-500/30 border-t-blue-500"></div>
-          <p class="text-sm font-semibold text-white">İşletme internette araştırılıyor ve kâr planı hazırlanıyor...</p>
-          <p id="loadingSubText" class="mt-1 text-xs text-slate-400">Google Search ile dijital izler taranıyor, hizmetlerin eşleştiriliyor.</p>
-        </div>
-      </div>
-
-      <!-- Kısa Bilgilendirme Kartı -->
-      <div class="mx-auto grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
-        <div class="rounded-2xl border border-slate-800 bg-[#0d1526]/70 p-4">
-          <div class="text-xs font-semibold text-blue-400">1. Dijital İz Araştırması</div>
-          <p class="mt-1 text-xs text-slate-400">Haritalar, Instagram ve yerel rehberlerde işletmenin mevcut görünürlüğünü analiz eder.</p>
-        </div>
-        <div class="rounded-2xl border border-slate-800 bg-[#0d1526]/70 p-4">
-          <div class="text-xs font-semibold text-indigo-400">2. Hizmet &amp; Kâr Planı</div>
-          <p class="mt-1 text-xs text-slate-400">Sabit paketlerinden en kârlı 2-3 tanesini seçip somut ROI senaryosu kurar.</p>
-        </div>
-        <div class="rounded-2xl border border-slate-800 bg-[#0d1526]/70 p-4">
-          <div class="text-xs font-semibold text-emerald-400">3. 6 Slaytlık Satış Sunumu</div>
-          <p class="mt-1 text-xs text-slate-400">Müşteriye gönderebileceğin tek dosya HTML ve yatay PDF çıktısı üretir.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================== -->
-    <!-- SEKME 3: SUNUM & DIŞA AKTARMA                         -->
-    <!-- ===================================================== -->
-    <section id="tab-presentation" class="tab-panel hidden space-y-6">
-      <!-- Boş Durum -->
-      <div id="emptyPresentation" class="flex min-h-[380px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 bg-[#0d1526]/60 p-8 text-center">
-        <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-800 text-blue-400">
-          <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3" />
-          </svg>
-        </div>
-        <h3 class="text-base font-semibold text-white">Henüz Bir Sunum Oluşturulmadı</h3>
-        <p class="mt-2 max-w-md text-sm text-slate-400">
-          Önce <strong class="text-slate-200">İşletme Araştır &amp; Plan Üret</strong> sekmesinden bir yerel işletme analizi başlat. Sonuçlar burada hazır olacak.
-        </p>
-        <button id="goToResearchBtn" type="button" class="mt-4 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-blue-500">
-          Araştırma Sekmesine Git
-        </button>
-      </div>
-
-      <!-- Dolu Sunum & Plan Alanı -->
-      <div id="presentationContent" class="hidden space-y-6">
-        <!-- Fallback / Grounding Bilgi Şeridi -->
-        <div id="groundingNotice" class="hidden rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs font-medium text-amber-200"></div>
-
-        <!-- Araştırma Özeti & Kaynaklar + Hizmet Eşleştirme + Kâr Planı -->
-        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <!-- Araştırma Özeti -->
-          <div class="rounded-2xl border border-slate-800 bg-[#0d1526] p-5 shadow-xl lg:col-span-5">
-            <h3 class="text-sm font-semibold text-white">İşletme Araştırma Özeti</h3>
-            <p id="researchSummary" class="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm"></p>
-
-            <h4 class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-blue-300">Dijital Eksiklikler &amp; Fırsatlar</h4>
-            <ul id="digitalGapsList" class="mt-2 space-y-1.5 text-xs text-slate-300"></ul>
-
-            <div id="sourcesWrapper" class="mt-4 hidden border-t border-slate-800 pt-3">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Bulunan İnternet Kaynakları</div>
-              <div id="sourcesList" class="mt-2 flex flex-wrap gap-2"></div>
-            </div>
-          </div>
-
-          <!-- Önerilen Hizmet Eşleştirmesi -->
-          <div class="rounded-2xl border border-slate-800 bg-[#0d1526] p-5 shadow-xl lg:col-span-7">
-            <h3 class="text-sm font-semibold text-white">Önerilen Hizmet Eşleştirmesi</h3>
-            <p class="mt-1 text-xs text-slate-400">Sabit paketlerin arasından bu işletmeye en uygun seçimler:</p>
-            <div id="matchedServicesList" class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
-
-            <!-- Kâr & Gelir Artışı Planı -->
-            <div class="mt-5 border-t border-slate-800 pt-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-sm font-semibold text-white">Kâr &amp; Gelir Artışı Planı (ROI)</h3>
-                <span id="roiBadge" class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300"></span>
-              </div>
-              <div id="profitStepsList" class="mt-3 space-y-2"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 16:9 Slayt Görüntüleyici Kartı -->
-        <section class="rounded-2xl border border-slate-800 bg-[#0d1526] p-4 shadow-xl sm:p-5">
-          <!-- Araç Çubuğu -->
-          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span id="slideCounter" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-200">Slayt 1 / 6</span>
-              <span class="hidden text-xs text-slate-500 sm:inline">(Klavye ok tuşlarıyla gezinebilirsin)</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="toggleNotesBtn" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700">
-                Notları Gizle
-              </button>
-              <button id="fullscreenBtn" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700">
-                Tam Ekran
-              </button>
-              <button id="printBtn" type="button" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-700">
-                PDF / Yazdır
-              </button>
-              <button id="downloadHtmlBtn" type="button" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-500">
-                Tek Dosya HTML İndir
-              </button>
-            </div>
-          </div>
-
-          <!-- 16:9 Aktif Slayt Sahnesi -->
-          <div id="slideStage" class="relative aspect-video w-full overflow-hidden rounded-2xl border border-blue-500/20 bg-gradient-to-br from-[#0b1120] via-[#101c3a] to-[#1e1b4b] p-6 shadow-2xl sm:p-10">
-            <div class="flex h-full flex-col justify-between">
-              <div class="flex items-center justify-between gap-2">
-                <span id="slideTag" class="rounded-full border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-blue-300">
-                  Slayt
-                </span>
-                <span id="slideBrand" class="truncate text-xs font-medium text-slate-400"></span>
-              </div>
-
-              <div class="my-auto py-3">
-                <h2 id="slideTitle" class="text-xl font-extrabold tracking-tight text-white sm:text-3xl md:text-4xl"></h2>
-                <p id="slideSubtitle" class="mt-2 text-xs font-medium text-blue-200/90 sm:text-sm md:text-base"></p>
-                <ul id="slideBullets" class="mt-4 space-y-2 text-xs text-slate-200 sm:mt-5 sm:space-y-2.5 sm:text-sm md:text-base"></ul>
-              </div>
-
-              <div class="flex items-center justify-between border-t border-white/10 pt-3 text-[11px] text-slate-400">
-                <span id="slideFooterLeft">Özel Dijital Büyüme &amp; Kâr Planı</span>
-                <span id="slideFooterRight">1 / 6</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- İleri / Geri Kontrolleri -->
-          <div class="mt-3 flex items-center justify-between gap-3">
-            <button id="prevSlideBtn" type="button" class="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-700 disabled:opacity-40">
-              ← Önceki
-            </button>
-            <button id="nextSlideBtn" type="button" class="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-700 disabled:opacity-40">
-              Sonraki →
-            </button>
-          </div>
-
-          <!-- Konuşmacı Notları -->
-          <div id="speakerNoteBox" class="mt-4 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
-            <div class="mb-1 text-[11px] font-semibold uppercase tracking-wider text-blue-400">Konuşmacı Notu</div>
-            <p id="speakerNote" class="text-xs leading-relaxed text-slate-300 sm:text-sm"></p>
-          </div>
-
-          <!-- Küçük Önizlemeler (Thumbnails) -->
-          <div id="thumbnails" class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"></div>
-        </section>
-      </div>
-    </section>
-  </main>
-
-  <!-- Sadece Yazdırma / PDF için gizli alan -->
-  <div id="printContainer"></div>
-
-  <script>
-    // ====== Sabitler ve Sağlayıcı Varsayılanları ======
-    const STORAGE_PROFILE_KEY = 'yerel_isletme_profil_v3';
-    const STORAGE_AI_KEY = 'yerel_isletme_ai_config_v3';
-
-    const PROVIDER_DEFAULTS = {
-      gemini: {
-        model: 'gemini-2.5-flash',
-        baseUrl: '',
-      },
-      openrouter: {
-        model: 'openai/gpt-4o-mini',
-        baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
-      },
-      openai: {
-        model: 'gpt-4o-mini',
-        baseUrl: 'https://api.openai.com/v1/chat/completions',
-      },
-      groq: {
-        model: 'llama-3.3-70b-versatile',
-        baseUrl: 'https://api.groq.com/openai/v1/chat/completions',
-      },
-      custom: {
-        model: '',
-        baseUrl: '',
-      },
-    };
-
-    let state = {
-      activeTab: 'profile',
-      companyName: '',
-      companyDesc: '',
-      services: [],
-      aiConfig: {
-        provider: 'gemini',
-        apiKey: '',
-        model: 'gemini-2.5-flash',
-        baseUrl: '',
-        useGrounding: true,
-      },
-      deck: null,
-      slideIndex: 0,
-      showNotes: true,
-    };
-
-    // DOM Referansları
-    const el = {
-      toastBox: document.getElementById('toastBox'),
-      tabButtons: document.querySelectorAll('.tab-btn'),
-      tabPanels: document.querySelectorAll('.tab-panel'),
-
-      // Sekme 1
-      myCompanyName: document.getElementById('myCompanyName'),
-      myCompanyDesc: document.getElementById('myCompanyDesc'),
-      providerSelect: document.getElementById('providerSelect'),
-      apiKeyInput: document.getElementById('apiKeyInput'),
-      toggleApiKeyBtn: document.getElementById('toggleApiKeyBtn'),
-      modelInput: document.getElementById('modelInput'),
-      baseUrlWrapper: document.getElementById('baseUrlWrapper'),
-      baseUrlInput: document.getElementById('baseUrlInput'),
-      groundingToggleWrapper: document.getElementById('groundingToggleWrapper'),
-      useGroundingCheckbox: document.getElementById('useGroundingCheckbox'),
-      nonGeminiHint: document.getElementById('nonGeminiHint'),
-      loadSampleBtn: document.getElementById('loadSampleBtn'),
-      addServiceBtn: document.getElementById('addServiceBtn'),
-      servicesContainer: document.getElementById('servicesContainer'),
-      noServicesHint: document.getElementById('noServicesHint'),
-
-      // Sekme 2
-      targetName: document.getElementById('targetName'),
-      targetCity: document.getElementById('targetCity'),
-      targetSector: document.getElementById('targetSector'),
-      targetNotes: document.getElementById('targetNotes'),
-      generateBtn: document.getElementById('generateBtn'),
-      generateBtnText: document.getElementById('generateBtnText'),
-      loadingBox: document.getElementById('loadingBox'),
-      loadingSubText: document.getElementById('loadingSubText'),
-
-      // Sekme 3
-      emptyPresentation: document.getElementById('emptyPresentation'),
-      presentationContent: document.getElementById('presentationContent'),
-      goToResearchBtn: document.getElementById('goToResearchBtn'),
-      groundingNotice: document.getElementById('groundingNotice'),
-      researchSummary: document.getElementById('researchSummary'),
-      digitalGapsList: document.getElementById('digitalGapsList'),
-      sourcesWrapper: document.getElementById('sourcesWrapper'),
-      sourcesList: document.getElementById('sourcesList'),
-      matchedServicesList: document.getElementById('matchedServicesList'),
-      roiBadge: document.getElementById('roiBadge'),
-      profitStepsList: document.getElementById('profitStepsList'),
-
-      slideCounter: document.getElementById('slideCounter'),
-      slideStage: document.getElementById('slideStage'),
-      slideTag: document.getElementById('slideTag'),
-      slideBrand: document.getElementById('slideBrand'),
-      slideTitle: document.getElementById('slideTitle'),
-      slideSubtitle: document.getElementById('slideSubtitle'),
-      slideBullets: document.getElementById('slideBullets'),
-      slideFooterLeft: document.getElementById('slideFooterLeft'),
-      slideFooterRight: document.getElementById('slideFooterRight'),
-      speakerNoteBox: document.getElementById('speakerNoteBox'),
-      speakerNote: document.getElementById('speakerNote'),
-      thumbnails: document.getElementById('thumbnails'),
-      prevSlideBtn: document.getElementById('prevSlideBtn'),
-      nextSlideBtn: document.getElementById('nextSlideBtn'),
-      toggleNotesBtn: document.getElementById('toggleNotesBtn'),
-      fullscreenBtn: document.getElementById('fullscreenBtn'),
-      printBtn: document.getElementById('printBtn'),
-      downloadHtmlBtn: document.getElementById('downloadHtmlBtn'),
-      printContainer: document.getElementById('printContainer'),
-    };
-
-    // ====== Yardımcı Fonksiyonlar ======
-    function showToast(message, type = 'info') {
-      const styles = {
-        info: 'border-blue-500/40 bg-blue-500/15 text-blue-200',
-        error: 'border-rose-500/40 bg-rose-500/15 text-rose-200',
-        success: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200',
-        warning: 'border-amber-500/40 bg-amber-500/15 text-amber-200',
-      };
-      el.toastBox.className = `mb-5 rounded-xl border px-4 py-3 text-sm font-medium ${styles[type] || styles.info}`;
-      el.toastBox.textContent = message;
-      el.toastBox.classList.remove('hidden');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.toastBox.classList.add('hidden'), 6000);
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function switchTab(tabName) {
-      state.activeTab = tabName;
-      el.tabButtons.forEach(btn => {
-        const isActive = btn.dataset.tab === tabName;
-        btn.className = isActive
-          ? 'tab-btn flex items-center gap-2 rounded-xl border border-blue-500/60 bg-blue-600/20 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition sm:text-sm'
-          : 'tab-btn flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:border-slate-700 hover:text-slate-200 sm:text-sm';
-      });
-      el.tabPanels.forEach(panel => {
-        panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
-      });
-    }
-
-    el.tabButtons.forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-    el.goToResearchBtn.addEventListener('click', () => switchTab('research'));
-
-    // ====== LocalStorage Yükleme / Kaydetme ======
-    function syncAiUi() {
-      const p = state.aiConfig.provider;
-      const isGemini = p === 'gemini';
-      el.providerSelect.value = p;
-      el.apiKeyInput.value = state.aiConfig.apiKey || '';
-      el.modelInput.value = state.aiConfig.model || '';
-      el.baseUrlInput.value = state.aiConfig.baseUrl || '';
-      el.useGroundingCheckbox.checked = Boolean(state.aiConfig.useGrounding);
-
-      el.baseUrlWrapper.classList.toggle('hidden', isGemini);
-      el.groundingToggleWrapper.classList.toggle('hidden', !isGemini);
-      el.nonGeminiHint.classList.toggle('hidden', isGemini);
-    }
-
-    function saveAiConfig() {
-      try {
-        localStorage.setItem(STORAGE_AI_KEY, JSON.stringify(state.aiConfig));
-      } catch (err) {
-        console.warn('AI ayarları kaydedilemedi:', err);
-      }
-    }
-
-    function loadStorage() {
-      try {
-        const savedProfile = localStorage.getItem(STORAGE_PROFILE_KEY);
-        if (savedProfile) {
-          const parsed = JSON.parse(savedProfile);
-          state.companyName = parsed.companyName || '';
-          state.companyDesc = parsed.companyDesc || '';
-          state.services = Array.isArray(parsed.services) ? parsed.services : [];
-        }
-        const savedAi = localStorage.getItem(STORAGE_AI_KEY);
-        if (savedAi) {
-          const parsedAi = JSON.parse(savedAi);
-          state.aiConfig = {
-            ...state.aiConfig,
-            ...parsedAi,
-          };
-        }
-      } catch (err) {
-        console.warn('LocalStorage okuma hatası:', err);
-      }
-
-      // İlk açılışta profil boşsa ETK Yazılım şablonunu otomatik yükle
-      if (!state.companyName && state.services.length === 0) {
-        applyEtkYazilimTemplate(false);
-      } else {
-        el.myCompanyName.value = state.companyName;
-        el.myCompanyDesc.value = state.companyDesc;
-        syncAiUi();
-        renderServices();
-      }
-    }
-
-    // ETK Yazılım (https://etkyazilim.com/) hazır şirket ve hizmet şablonu
-    function applyEtkYazilimTemplate(notify = true) {
-      state.companyName = 'ETK Yazılım';
-      state.companyDesc = '20+ yıllık teknoloji ve saha deneyimiyle özel yazılım, otomasyon, ERP/MRP, CRM, POS, AI sekreter, e-ticaret, mobil uygulama, IoT ve kamera/güvenlik sistemleri sunan kurumsal yazılım ve dijital dönüşüm firması. (Niğde Merkez | 0543 545 69 04 | info@etkyazilim.com | https://etkyazilim.com/)';
-      state.services = [
-        {
-          name: 'Özel Yazılım',
-          price: 'Teklif Alın',
-          benefit: 'İşletmenin gerçek iş süreçlerine özel web, masaüstü ve mobil uygulamalar geliştirerek hazır kalıpların dışına çıkıp verimlilik sağlar.'
-        },
-        {
-          name: 'Fabrika & Üretim Otomasyonu',
-          price: 'Teklif Alın',
-          benefit: 'PLC, SCADA, HMI ve üretim süreçlerinin dijitalleşmesini sağlayarak hata oranını düşürür ve üretim verimliliğini artırır.'
-        },
-        {
-          name: 'ERP / MRP Sistemleri',
-          price: 'Teklif Alın',
-          benefit: 'Stok, üretim, satın alma ve kaynak planlamasını tek merkezden yöneterek maliyetleri kontrol altına alır ve kayıpları önler.'
-        },
-        {
-          name: 'CRM Çözümleri',
-          price: 'Teklif Alın',
-          benefit: 'Müşteri, satış, teklif ve fırsat yönetimini dijitalleştirerek takip kaçırmayı önler ve satış dönüşüm oranını yükseltir.'
-        },
-        {
-          name: 'POS / Hızlı Satış',
-          price: 'Teklif Alın',
-          benefit: 'Perakende ve restoranlar için hızlı satış, adisyon ve kasa yönetimi sağlayarak kasa kuyruklarını azaltır ve stok takibini anlık yapar.'
-        },
-        {
-          name: 'WhatsApp & Telegram AI Sekreter',
-          price: 'Teklif Alın',
-          benefit: '7/24 müşteri mesajlarını karşılar; randevu, rezervasyon, sipariş, ürün bilgisi ve teknik servis taleplerini otomatik yönetir.'
-        },
-        {
-          name: 'E-Ticaret & Pazaryeri',
-          price: 'Teklif Alın',
-          benefit: 'Pazaryeri, stok ve sipariş entegrasyonlarıyla 7/24 online satış ve mağaza dışına taşan yeni gelir kanalı oluşturur.'
-        },
-        {
-          name: 'Mobil Uygulamalar',
-          price: 'Teklif Alın',
-          benefit: 'iOS ve Android için kullanıcı dostu uygulamalarla sadık müşteri kitlesi oluşturur ve tekrar satışları artırır.'
-        },
-        {
-          name: 'IoT Çözümleri',
-          price: 'Teklif Alın',
-          benefit: 'Sensör, cihaz ve saha verilerini merkezi sisteme bağlayarak anlık izleme, erken uyarı ve uzaktan kontrol imkanı sunar.'
-        },
-        {
-          name: 'Kamera & Güvenlik Sistemleri',
-          price: 'Teklif Alın',
-          benefit: 'IP kamera, NVR, uzaktan izleme, geçiş kontrol ve alarm çözümleriyle işletme güvenliğini ve saha denetimini sağlar.'
-        }
-      ];
-      el.myCompanyName.value = state.companyName;
-      el.myCompanyDesc.value = state.companyDesc;
-      saveProfile();
-      syncAiUi();
-      renderServices();
-      if (notify) {
-        showToast('ETK Yazılım 10 hizmet kategorisinin tamamı yüklendi!', 'success');
-      }
-    }
-
-    function saveProfile() {
-      try {
-        localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify({
-          companyName: state.companyName,
-          companyDesc: state.companyDesc,
-          services: state.services,
-        }));
-      } catch (err) {
-        console.warn('Profil kaydedilemedi:', err);
-      }
-    }
-
-    el.myCompanyName.addEventListener('input', () => {
-      state.companyName = el.myCompanyName.value;
-      saveProfile();
-    });
-    el.myCompanyDesc.addEventListener('input', () => {
-      state.companyDesc = el.myCompanyDesc.value;
-      saveProfile();
-    });
-
-    // Manuel "+ Hizmet Ekle" butonu tamiri
-    el.addServiceBtn.addEventListener('click', () => {
-      state.services.push({
-        name: '',
-        price: '',
-        benefit: ''
-      });
-      saveProfile();
-      renderServices();
-      showToast('Yeni hizmet satırı eklendi. Bilgileri doldurabilirsin.', 'info');
-    });
-
-    // "Örnek Şablon Yükle" butonu -> ETK Yazılım şablonunu yükler
-    el.loadSampleBtn.addEventListener('click', () => {
-      applyEtkYazilimTemplate(true);
-    });
-    el.myCompanyDesc.addEventListener('input', () => {
-      state.companyDesc = el.myCompanyDesc.value;
-      saveProfile();
-    });
-
-    el.providerSelect.addEventListener('change', () => {
-      const p = el.providerSelect.value;
-      const defaults = PROVIDER_DEFAULTS[p] || PROVIDER_DEFAULTS.custom;
-      state.aiConfig.provider = p;
-      state.aiConfig.model = defaults.model;
-      state.aiConfig.baseUrl = defaults.baseUrl;
-      syncAiUi();
-      saveAiConfig();
-    });
-    el.apiKeyInput.addEventListener('input', () => {
-      state.aiConfig.apiKey = el.apiKeyInput.value.trim();
-      saveAiConfig();
-    });
-    el.modelInput.addEventListener('input', () => {
-      state.aiConfig.model = el.modelInput.value.trim();
-      saveAiConfig();
-    });
-    el.baseUrlInput.addEventListener('input', () => {
-      state.aiConfig.baseUrl = el.baseUrlInput.value.trim();
-      saveAiConfig();
-    });
-    el.useGroundingCheckbox.addEventListener('change', () => {
-      state.aiConfig.useGrounding = el.useGroundingCheckbox.checked;
-      saveAiConfig();
-    });
-    el.toggleApiKeyBtn.addEventListener('click', () => {
-      const isPassword = el.apiKeyInput.type === 'password';
-      el.apiKeyInput.type = isPassword ? 'text' : 'password';
-      el.toggleApiKeyBtn.textContent = isPassword ? 'Gizle' : 'Göster';
-    });
-
-    // ====== Sabit Hizmetler Yönetimi ======
-    function renderServices() {
-      el.noServicesHint.classList.toggle('hidden', state.services.length > 0);
-      el.servicesContainer.innerHTML = state.services.map((svc, idx) => `
-        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-          <div class="mb-3 flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-blue-300">Hizmet #${idx + 1}</span>
-            <button type="button" data-remove="${idx}" class="remove-service-btn rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] font-medium text-rose-300 transition hover:bg-rose-500/20">
-              Sil
-            </button>
-          </div>
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div class="sm:col-span-2">
-              <label class="mb-1 block text-[11px] font-medium text-slate-400">Hizmet / Paket Adı</label>
-              <input type="text" data-idx="${idx}" data-field="name" value="${escapeHtml(svc.name)}" placeholder="Örn: Kurumsal Web Sitesi Paketi" class="svc-input w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-blue-500" />
-            </div>
-            <div>
-              <label class="mb-1 block text-[11px] font-medium text-slate-400">Fiyat / Aralık</label>
-              <input type="text" data-idx="${idx}" data-field="price" value="${escapeHtml(svc.price)}" placeholder="Örn: 18.000 TL" class="svc-input w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-blue-500" />
-            </div>
-          </div>
-          <div class="mt-3">
-            <label class="mb-1 block text-[11px] font-medium text-slate-400">Kapsam &amp; İşletmeye Faydası</label>
-            <textarea rows="2" data-idx="${idx}" data-field="benefit" placeholder="Örn: Google Haritalar ve arama sonuçlarında görünürlük sağlayarak yeni müşteri getirir." class="svc-input w-full resize-y rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-blue-500">${escapeHtml(svc.benefit)}</textarea>
-          </div>
-        </div>
-      `).join('');
-
-      el.servicesContainer.querySelectorAll('.svc-input').forEach(input => {
-        input.addEventListener('input', () => {
-          const i = Number(input.dataset.idx);
-          const field = input.dataset.field;
-          if (state.services[i]) {
-            state.services[i][field] = input.value;
-            saveProfile();
-          }
-        });
-      });
-
-      el.servicesContainer.querySelectorAll('.remove-service-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.dataset.remove);
-          state.services.splice(i, 1);
-          saveProfile();
-          renderServices();
-        });
-      });
-    }
-
-    function extractJsonFromText(rawText) {
-      const cleaned = String(rawText || '').trim();
-      if (!cleaned) throw new Error('Model boş yanıt döndürdü.');
-
-      // 1) Doğrudan JSON olarak dene
-      try {
-        return JSON.parse(cleaned);
-      } catch (_) {}
-
-      // 2) ```json ... ``` kod bloğu içinden çıkar
-      const fenced = cleaned.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
-      if (fenced && fenced[1]) {
-        try {
-          return JSON.parse(fenced[1].trim());
-        } catch (_) {}
-      }
-
-      // 3) İlk { ile son } arasını çıkar
-      const firstBrace = cleaned.indexOf('{');
-      const lastBrace = cleaned.lastIndexOf('}');
-      if (firstBrace !== -1 && lastBrace > firstBrace) {
-        return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
-      }
-
-      throw new Error('Yanıt geçerli bir JSON formatında ayrıştırılamadı.');
-    }
-
-    // ====== Çoklu AI Sağlayıcı Çağrıları ======
-    async function requestGemini(prompt, useGrounding = true) {
-      const apiKey = state.aiConfig.apiKey.trim();
-      const model = state.aiConfig.model.trim() || PROVIDER_DEFAULTS.gemini.model;
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${apiKey}`;
-
-      const payload = {
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.4,
-        },
-      };
-
-      if (useGrounding) {
-        payload.tools = [{ google_search: {} }];
-      } else {
-        payload.generationConfig.responseMimeType = 'application/json';
-      }
-
-      const response = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-        const errBody = await response.text().catch(() => '');
-        throw new Error(`Gemini API Hatası (${response.status}): ${errBody.slice(0, 180)}`);
-      }
-      return await response.json();
-    }
-
-    async function requestOpenAICompatible(prompt) {
-      const { provider, apiKey, model, baseUrl } = state.aiConfig;
-      const endpoint = (baseUrl || PROVIDER_DEFAULTS[provider]?.baseUrl || '').trim();
-      const modelName = (model || PROVIDER_DEFAULTS[provider]?.model || '').trim();
-
-      if (!endpoint) throw new Error('Base URL / Endpoint alanı boş olamaz.');
-      if (!apiKey) throw new Error('Bu sağlayıcı için API Anahtarı girmen gerekiyor.');
-      if (!modelName) throw new Error('Model Adı alanı boş olamaz.');
-
-      const headers = {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`,
-      };
-      if (provider === 'openrouter') {
-        headers['HTTP-Referer'] = window.location.origin || 'https://localhost';
-        headers['X-Title'] = 'Yerel Isletme Arastirma & Sunum';
-      }
-
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          model: modelName,
-          messages: [
-            { role: 'system', content: 'Sen uzman bir B2B satış stratejistisin. Yanıtını SADECE geçerli JSON olarak döndür.' },
-            { role: 'user', content: prompt },
-          ],
-          temperature: 0.4,
-        }),
-      });
-
-      if (!response.ok) {
-        const errBody = await response.text().catch(() => '');
-        throw new Error(`API Hatası (${response.status}): ${errBody.slice(0, 180)}`);
-      }
-      const data = await response.json();
-      return data?.choices?.[0]?.message?.content || '';
-    }
-
-    async function generateResearchAndPlan() {
-      const targetName = el.targetName.value.trim();
-      const targetCity = el.targetCity.value.trim();
-      const targetSector = el.targetSector.value.trim();
-      const targetNotes = el.targetNotes.value.trim();
-      const validServices = state.services.filter(s => s.name.trim());
-
-      if (!state.companyName.trim() || validServices.length === 0) {
-        showToast('Önce "Şirketim (Sabit Hizmetler)" sekmesinden şirket adını ve en az 1 hizmet ekle.', 'error');
-        switchTab('profile');
-        return;
-      }
-      if (!targetName) {
-        showToast('Lütfen araştırılacak "İşletme Adı" alanını doldur.', 'error');
-        el.targetName.focus();
-        return;
-      }
-      if (!targetCity) {
-        showToast('Lütfen "Şehir / İlçe" alanını doldur.', 'error');
-        el.targetCity.focus();
-        return;
-      }
-
-      const servicesText = validServices
-        .map((s, i) => `${i + 1}. ${s.name} | Fiyat: ${s.price || 'Belirtilmedi'} | Kapsam/Fayda: ${s.benefit || '-'}`)
-        .join('\n');
-
-      const prompt = `Sen yerel işletmeler konusunda uzman bir B2B satış stratejisti ve iş geliştirme danışmanısın.
-Aşağıdaki işletmeyi (varsa Google Haritalar, Instagram, yerel rehberler ve web üzerindeki izleriyle) araştır ve kullanıcının sabit hizmetleriyle eşleştirerek net bir Kâr Planı ve 6 slaytlık satış sunumu üret.
-
-[BENİM ŞİRKETİM]
-Ad: ${state.companyName}
-Açıklama: ${state.companyDesc || 'Belirtilmedi'}
-Sabit Hizmetlerim:
-${servicesText}
-
-[HEDEF YEREL İŞLETME]
-İşletme Adı: ${targetName}
-Şehir / İlçe: ${targetCity}
-Sektör: ${targetSector || 'Belirtilmedi'}
-Ekstra Notlar: ${targetNotes || 'Belirtilmedi'}
-
-ÖNEMLİ: Yanıtını SADECE geçerli bir JSON nesnesi olarak döndür (başına veya sonuna açıklama yazma). Şema:
-{
-  "researchSummary": "İnternette bulunan bilgiler ve işletmenin genel dijital durumu (3-4 net cümle).",
-  "digitalPresenceNotes": ["Dijital eksiklik / fırsat 1", "Dijital eksiklik / fırsat 2", "Dijital eksiklik / fırsat 3"],
-  "matchedServices": [
-    {
-      "name": "Sabit listeden seçilen hizmet adı",
-      "price": "Fiyat",
-      "why": "Bu işletme için neden en uygun hizmet?",
-      "expectedImpact": "Beklenen somut etki"
-    }
-  ],
-  "roiSummary": "Örn: Tahmini 3-4 ayda yatırım geri dönüşü",
-  "roiPlan": [
-    {
-      "step": "Adım 1 başlığı",
-      "detail": "Uygulama ve tahmini müşteri/ciro artışı mantığı"
-    }
-  ],
-  "slides": [
-    {
-      "tag": "Kapak",
-      "title": "Slayt başlığı",
-      "highlight": "Kısa alt başlık / vurgu",
-      "bullets": ["Madde 1", "Madde 2", "Madde 3"],
-      "speakerNotes": "Satış temsilcisi için konuşma notu"
-    }
-  ]
-}
-
-Kurallar:
-- matchedServices alanında sabit hizmetlerden en uygun 2-3 tanesini seç.
-- roiPlan alanında somut 3-4 kâr/gelir adımı ver.
-- slides alanında tam 6 slayt olsun ve tag sırası şu şekilde olsun:
-  1) Kapak
-  2) Mevcut Dijital Durum & Fırsatlar
-  3) Önerilen Çözüm / Hizmetler
-  4) Kâr & Büyüme Planı
-  5) Uygulama Takvimi
-  6) Kapanış & Teklif`;
-
-      el.generateBtn.disabled = true;
-      el.generateBtnText.textContent = 'Araştırılıyor...';
-      el.loadingBox.classList.remove('hidden');
-      el.loadingBox.classList.add('flex');
-
-      const provider = state.aiConfig.provider;
-      let usedFallback = false;
-      let noticeText = '';
-      let rawText = '';
-      let sources = [];
-
-      try {
-        if (provider === 'gemini') {
-          const wantGrounding = Boolean(state.aiConfig.useGrounding);
-          el.loadingSubText.textContent = wantGrounding
-            ? 'Gemini + Google Search ile dijital izler taranıyor...'
-            : 'Gemini ile sektör analizi ve kâr planı hazırlanıyor...';
-
-          let resultJson;
-          if (wantGrounding) {
-            try {
-              resultJson = await requestGemini(prompt, true);
-            } catch (groundingErr) {
-              usedFallback = true;
-              noticeText = 'Google Search grounding hata verdi veya desteklenmediği için analiz genel sektör bilgisi ile oluşturuldu.';
-              el.loadingSubText.textContent = 'Canlı arama yanıt vermedi; grounding olmadan devam ediliyor...';
-              resultJson = await requestGemini(prompt, false);
-            }
-          } else {
-            usedFallback = true;
-            noticeText = 'Google Search grounding kapalı olduğu için analiz model bilgisi ve notlarınızla oluşturuldu.';
-            resultJson = await requestGemini(prompt, false);
-          }
-
-          const candidate = resultJson?.candidates?.[0];
-          rawText = candidate?.content?.parts?.[0]?.text || '';
-          const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
-          if (Array.isArray(attributions)) {
-            sources = attributions
-              .map(a => ({ url: a?.web?.uri, title: a?.web?.title }))
-              .filter(s => s.url && s.title);
-          }
-        } else {
-          usedFallback = true;
-          noticeText = `Seçili sağlayıcı (${provider.toUpperCase()}) canlı Google Search grounding desteklemediği için analiz model bilgisi ve notlarınızla oluşturuldu.`;
-          el.loadingSubText.textContent = `${provider.toUpperCase()} (${state.aiConfig.model || 'varsayılan'}) üzerinden plan üretiliyor...`;
-          rawText = await requestOpenAICompatible(prompt);
-        }
-
-        const parsed = extractJsonFromText(rawText);
-
-        if (!parsed.slides || !Array.isArray(parsed.slides) || parsed.slides.length === 0) {
-          throw new Error('Slayt verisi eksik döndü.');
-        }
-
-        // Geriye dönük alan uyumluluğu
-        const normalizedSlides = parsed.slides.map((s, idx) => ({
-          tag: s.tag || `Slayt ${idx + 1}`,
-          title: s.title || '',
-          subtitle: s.highlight || s.subtitle || '',
-          bullets: Array.isArray(s.bullets) ? s.bullets : [],
-          speakerNote: s.speakerNotes || s.speakerNote || '',
-        }));
-
-        state.deck = {
-          researchSummary: parsed.researchSummary || '',
-          digitalGaps: parsed.digitalPresenceNotes || parsed.digitalGaps || [],
-          matchedServices: (parsed.matchedServices || []).map(m => ({
-            name: m.name || '',
-            price: m.price || '',
-            reason: m.why || m.reason || '',
-            expectedImpact: m.expectedImpact || '',
-          })),
-          roiSummary: parsed.roiSummary || 'ROI Odaklı Büyüme',
-          profitPlan: parsed.roiPlan || parsed.profitPlan || [],
-          slides: normalizedSlides,
-          myCompany: state.companyName.trim(),
-          targetName,
-          targetCity,
-          sources,
-          usedFallback,
-          noticeText,
-        };
-        state.slideIndex = 0;
-
-        renderPresentation();
-        switchTab('presentation');
-
-        if (usedFallback) {
-          showToast(noticeText, 'warning');
-        } else {
-          showToast('İşletme araştırıldı! Kâr planı ve 6 slaytlık sunum hazır.', 'success');
-        }
-      } catch (err) {
-        console.error('Üretim hatası:', err);
-        showToast(
-          `İşlem başarısız oldu: ${err.message || 'Bilinmeyen hata'}. Lütfen "Şirketim" sekmesindeki API ayarlarını kontrol et.`,
-          'error'
-        );
-      } finally {
-        el.generateBtn.disabled = false;
-        el.generateBtnText.textContent = 'Araştır, Kâr Planı ve Sunum Üret';
-        el.loadingBox.classList.add('hidden');
-        el.loadingBox.classList.remove('flex');
-      }
-    }
-
-    el.generateBtn.addEventListener('click', generateResearchAndPlan);
-
-    // ====== Sunum & Kartların Render Edilmesi ======
-    function renderPresentation() {
-      if (!state.deck) {
-        el.emptyPresentation.classList.remove('hidden');
-        el.presentationContent.classList.add('hidden');
-        return;
-      }
-
-      el.emptyPresentation.classList.add('hidden');
-      el.presentationContent.classList.remove('hidden');
-
-      const d = state.deck;
-
-      // Fallback uyarı şeridi
-      if (d.usedFallback && d.noticeText) {
-        el.groundingNotice.textContent = `Bilgi: ${d.noticeText}`;
-        el.groundingNotice.classList.remove('hidden');
-      } else {
-        el.groundingNotice.classList.add('hidden');
-      }
-
-      // Araştırma Özeti & Eksiklikler
-      el.researchSummary.textContent = d.researchSummary || '';
-      el.digitalGapsList.innerHTML = (d.digitalGaps || []).map(g => `
-        <li class="flex items-start gap-2">
-          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
-          <span>${escapeHtml(g)}</span>
-        </li>
-      `).join('');
-
-      // İnternet kaynakları
-      if (d.sources && d.sources.length > 0) {
-        el.sourcesWrapper.classList.remove('hidden');
-        el.sourcesList.innerHTML = d.sources.slice(0, 6).map(src => `
-          <a href="${escapeHtml(src.url || src.uri)}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] text-blue-300 transition hover:border-blue-500">
-            ${escapeHtml(src.title)} ↗
-          </a>
-        `).join('');
-      } else {
-        el.sourcesWrapper.classList.add('hidden');
-      }
-
-      // Eşleşen Hizmetler
-      el.matchedServicesList.innerHTML = (d.matchedServices || []).map(m => `
-        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
-          <div class="flex items-start justify-between gap-2">
-            <h4 class="text-xs font-semibold text-white sm:text-sm">${escapeHtml(m.name)}</h4>
-            ${m.price ? `<span class="shrink-0 rounded-full bg-blue-500/15 px-2 py-0.5 text-[10px] font-semibold text-blue-300">${escapeHtml(m.price)}</span>` : ''}
-          </div>
-          <p class="mt-1.5 text-xs leading-relaxed text-slate-400">${escapeHtml(m.reason)}</p>
-          ${m.expectedImpact ? `<p class="mt-1.5 text-[11px] font-medium text-emerald-300">Etki: ${escapeHtml(m.expectedImpact)}</p>` : ''}
-        </div>
-      `).join('');
-
-      // Kâr & Gelir Artışı Planı
-      el.roiBadge.textContent = d.roiSummary || 'ROI Odaklı Büyüme';
-      el.profitStepsList.innerHTML = (d.profitPlan || []).map((p, idx) => `
-        <div class="flex items-start gap-3 rounded-xl border border-slate-800/80 bg-slate-950/50 p-3">
-          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-xs font-bold text-emerald-300">${idx + 1}</span>
-          <div>
-            <div class="text-xs font-semibold text-white">${escapeHtml(p.step)}</div>
-            <p class="mt-0.5 text-xs leading-relaxed text-slate-400">${escapeHtml(p.detail)}</p>
-          </div>
-        </div>
-      `).join('');
-
-      renderActiveSlide();
-      renderThumbnails();
-      renderPrintSlides();
-    }
-
-    function renderActiveSlide() {
-      if (!state.deck) return;
-      const slides = state.deck.slides;
-      const slide = slides[state.slideIndex];
-      const total = slides.length;
-
-      el.slideCounter.textContent = `Slayt ${state.slideIndex + 1} / ${total}`;
-      el.slideTag.textContent = slide.tag || `Slayt ${state.slideIndex + 1}`;
-      const locationSuffix = state.deck.targetCity ? ` (${state.deck.targetCity})` : '';
-      el.slideBrand.textContent = `${state.deck.myCompany} → ${state.deck.targetName}${locationSuffix}`;
-      el.slideTitle.textContent = slide.title || '';
-      el.slideSubtitle.textContent = slide.subtitle || '';
-      el.slideBullets.innerHTML = (slide.bullets || []).map(b => `
-        <li class="flex items-start gap-2.5">
-          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400"></span>
-          <span>${escapeHtml(b)}</span>
-        </li>
-      `).join('');
-      el.slideFooterLeft.textContent = `${state.deck.myCompany} | ${state.deck.targetName} için özel kâr planı`;
-      el.slideFooterRight.textContent = `${state.slideIndex + 1} / ${total}`;
-      el.speakerNote.textContent = slide.speakerNote || 'Bu slayt için konuşmacı notu bulunmuyor.';
-
-      el.prevSlideBtn.disabled = state.slideIndex === 0;
-      el.nextSlideBtn.disabled = state.slideIndex === total - 1;
-
-      Array.from(el.thumbnails.children).forEach((btn, idx) => {
-        btn.className = idx === state.slideIndex
-          ? 'rounded-xl border border-blue-400 bg-blue-500/20 p-2 text-left transition'
-          : 'rounded-xl border border-slate-800 bg-slate-950/70 p-2 text-left transition hover:border-slate-600';
-      });
-    }
-
-    function renderThumbnails() {
-      if (!state.deck) return;
-      el.thumbnails.innerHTML = state.deck.slides.map((s, idx) => `
-        <button type="button" data-idx="${idx}" class="rounded-xl border border-slate-800 bg-slate-950/70 p-2 text-left transition hover:border-slate-600">
-          <div class="truncate text-[10px] font-semibold text-blue-300">${idx + 1}. ${escapeHtml(s.tag)}</div>
-          <div class="mt-0.5 truncate text-[11px] font-medium text-slate-200">${escapeHtml(s.title)}</div>
-        </button>
-      `).join('');
-
-      Array.from(el.thumbnails.children).forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.slideIndex = Number(btn.dataset.idx);
-          renderActiveSlide();
-        });
-      });
-      renderActiveSlide();
-    }
-
-    function renderPrintSlides() {
-      if (!state.deck) return;
-      const total = state.deck.slides.length;
-      el.printContainer.innerHTML = state.deck.slides.map((s, idx) => `
-        <div class="print-slide">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#93c5fd;border:1px solid rgba(147,197,253,0.4);padding:4px 12px;border-radius:999px;">${escapeHtml(s.tag)}</span>
-            <span style="font-size:13px;color:#cbd5e1;">${escapeHtml(state.deck.myCompany)} → ${escapeHtml(state.deck.targetName)}</span>
-          </div>
-          <div style="margin:auto 0;">
-            <h1 style="font-size:38px;font-weight:800;margin:0;color:#ffffff;">${escapeHtml(s.title)}</h1>
-            ${s.subtitle ? `<p style="font-size:18px;color:#bfdbfe;margin:12px 0 0;">${escapeHtml(s.subtitle)}</p>` : ''}
-            <ul style="margin:26px 0 0;padding-left:22px;font-size:19px;line-height:1.65;color:#e2e8f0;">
-              ${(s.bullets || []).map(b => `<li style="margin-bottom:10px;">${escapeHtml(b)}</li>`).join('')}
-            </ul>
-          </div>
-          <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.15);padding-top:14px;font-size:12px;color:#94a3b8;">
-            <span>${escapeHtml(state.deck.myCompany)} | ${escapeHtml(state.deck.targetName)} için özel teklif</span>
-            <span>${idx + 1} / ${total}</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // ====== Slayt Kontrolleri ======
-    el.prevSlideBtn.addEventListener('click', () => {
-      if (state.deck && state.slideIndex > 0) {
-        state.slideIndex--;
-        renderActiveSlide();
-      }
-    });
-
-    el.nextSlideBtn.addEventListener('click', () => {
-      if (state.deck && state.slideIndex < state.deck.slides.length - 1) {
-        state.slideIndex++;
-        renderActiveSlide();
-      }
-    });
-
-    el.toggleNotesBtn.addEventListener('click', () => {
-      state.showNotes = !state.showNotes;
-      el.speakerNoteBox.classList.toggle('hidden', !state.showNotes);
-      el.toggleNotesBtn.textContent = state.showNotes ? 'Notları Gizle' : 'Notları Göster';
-    });
-
-    el.fullscreenBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        el.slideStage.requestFullscreen?.().catch(() => {});
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
-    });
-
-    el.printBtn.addEventListener('click', () => {
-      if (!state.deck) return;
-      window.print();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (state.activeTab !== 'presentation' || !state.deck) return;
-      const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (e.key === 'ArrowRight' && state.slideIndex < state.deck.slides.length - 1) {
-        state.slideIndex++;
-        renderActiveSlide();
-      } else if (e.key === 'ArrowLeft' && state.slideIndex > 0) {
-        state.slideIndex--;
-        renderActiveSlide();
-      }
-    });
-
-    // ====== Bağımsız Tek Dosya HTML İndirme ======
-    el.downloadHtmlBtn.addEventListener('click', () => {
-      if (!state.deck) return;
-      const safeData = JSON.stringify(state.deck).replace(/</g, '\\u003c');
-      const htmlContent = `<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(state.deck.targetName)} - Kâr Planı & Satış Sunumu</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:#070b14;color:#f8fafc;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}
-    .deck{width:100%;max-width:1080px;aspect-ratio:16/9;background:linear-gradient(135deg,#0b1120,#172554,#1e1b4b);border:1px solid rgba(59,130,246,.3);border-radius:20px;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 25px 60px rgba(0,0,0,.55)}
-    .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-    .tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#93c5fd;border:1px solid rgba(147,197,253,.35);padding:5px 12px;border-radius:999px}
-    .brand{font-size:13px;color:#cbd5e1}
-    h1{font-size:clamp(22px,3.8vw,40px);margin:0;font-weight:800;letter-spacing:-0.02em}
-    .sub{font-size:clamp(13px,1.7vw,18px);color:#bfdbfe;margin:10px 0 0}
-    ul{margin:24px 0 0;padding-left:20px;font-size:clamp(13px,1.5vw,19px);line-height:1.65;color:#e2e8f0}
-    li{margin-bottom:8px}
-    .foot{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;font-size:12px;color:#94a3b8}
-    .nav{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-    button{background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:10px 18px;border-radius:10px;font-weight:600;cursor:pointer}
-    button:hover{background:#334155}
-    button:disabled{opacity:.4;cursor:not-allowed}
-    @media print{@page{size:landscape;margin:0}body{padding:0}.nav{display:none}.deck{max-width:none;width:100vw;height:100vh;border-radius:0;border:none;box-shadow:none}}
-  </style>
-</head>
-<body>
-  <div class="deck">
-    <div class="top"><span class="tag" id="tag"></span><span class="brand" id="brand"></span></div>
-    <div style="margin:auto 0"><h1 id="title"></h1><p class="sub" id="sub"></p><ul id="bullets"></ul></div>
-    <div class="foot"><span id="fl"></span><span id="fr"></span></div>
-  </div>
-  <div class="nav">
-    <button id="prev">← Önceki</button>
-    <button id="next">Sonraki →</button>
-    <button onclick="window.print()">PDF / Yazdır</button>
-  </div>
-  <script>
-    const d=${safeData};let i=0;
-    function r(){
-      const s=d.slides[i];
-      tag.textContent=s.tag;
-      brand.textContent=d.myCompany+" → "+d.targetName;
-      title.textContent=s.title;
-      sub.textContent=s.subtitle||"";
-      bullets.innerHTML=(s.bullets||[]).map(x=>"<li>"+String(x).replace(/</g,"&lt;")+"</li>").join("");
-      fl.textContent=d.myCompany+" | "+d.targetName+" için özel kâr planı";
-      fr.textContent=(i+1)+" / "+d.slides.length;
-      prev.disabled=i===0;
-      next.disabled=i===d.slides.length-1;
-    }
-    prev.onclick=()=>{if(i>0){i--;r()}};
-    next.onclick=()=>{if(i<d.slides.length-1){i++;r()}};
-    document.onkeydown=(e)=>{if(e.key==="ArrowRight")next.click();if(e.key==="ArrowLeft")prev.click()};
-    r();
-  <\/script>
-</body>
-</html>`;
-
-      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const slug = state.deck.targetName.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/gi, '-').replace(/^-|-$/g, '');
-      a.href = url;
-      a.download = `${slug || 'yerel-isletme'}-sunum.html`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Bağımsız HTML sunum dosyası indirildi.', 'success');
-    });
-
-    // Başlangıç
     loadStorage();
     switchTab('profile');
   </script>
