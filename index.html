@@ -602,10 +602,81 @@
         console.warn('LocalStorage okuma hatası:', err);
       }
 
+      // İlk açılışta profil boşsa ETK Yazılım şablonunu otomatik yükle
+      if (!state.companyName && state.services.length === 0) {
+        applyEtkYazilimTemplate(false);
+      } else {
+        el.myCompanyName.value = state.companyName;
+        el.myCompanyDesc.value = state.companyDesc;
+        syncAiUi();
+        renderServices();
+      }
+    }
+
+    // ETK Yazılım (https://etkyazilim.com/) hazır şirket ve hizmet şablonu
+    function applyEtkYazilimTemplate(notify = true) {
+      state.companyName = 'ETK Yazılım';
+      state.companyDesc = '20+ yıllık teknoloji ve saha deneyimiyle özel yazılım, otomasyon, ERP/MRP, CRM, POS, AI sekreter, e-ticaret, mobil uygulama, IoT ve kamera/güvenlik sistemleri sunan kurumsal yazılım ve dijital dönüşüm firması. (Niğde Merkez | 0543 545 69 04 | info@etkyazilim.com | https://etkyazilim.com/)';
+      state.services = [
+        {
+          name: 'Özel Yazılım',
+          price: 'Teklif Alın',
+          benefit: 'İşletmenin gerçek iş süreçlerine özel web, masaüstü ve mobil uygulamalar geliştirerek hazır kalıpların dışına çıkıp verimlilik sağlar.'
+        },
+        {
+          name: 'Fabrika & Üretim Otomasyonu',
+          price: 'Teklif Alın',
+          benefit: 'PLC, SCADA, HMI ve üretim süreçlerinin dijitalleşmesini sağlayarak hata oranını düşürür ve üretim verimliliğini artırır.'
+        },
+        {
+          name: 'ERP / MRP Sistemleri',
+          price: 'Teklif Alın',
+          benefit: 'Stok, üretim, satın alma ve kaynak planlamasını tek merkezden yöneterek maliyetleri kontrol altına alır ve kayıpları önler.'
+        },
+        {
+          name: 'CRM Çözümleri',
+          price: 'Teklif Alın',
+          benefit: 'Müşteri, satış, teklif ve fırsat yönetimini dijitalleştirerek takip kaçırmayı önler ve satış dönüşüm oranını yükseltir.'
+        },
+        {
+          name: 'POS / Hızlı Satış',
+          price: 'Teklif Alın',
+          benefit: 'Perakende ve restoranlar için hızlı satış, adisyon ve kasa yönetimi sağlayarak kasa kuyruklarını azaltır ve stok takibini anlık yapar.'
+        },
+        {
+          name: 'WhatsApp & Telegram AI Sekreter',
+          price: 'Teklif Alın',
+          benefit: '7/24 müşteri mesajlarını karşılar; randevu, rezervasyon, sipariş, ürün bilgisi ve teknik servis taleplerini otomatik yönetir.'
+        },
+        {
+          name: 'E-Ticaret & Pazaryeri',
+          price: 'Teklif Alın',
+          benefit: 'Pazaryeri, stok ve sipariş entegrasyonlarıyla 7/24 online satış ve mağaza dışına taşan yeni gelir kanalı oluşturur.'
+        },
+        {
+          name: 'Mobil Uygulamalar',
+          price: 'Teklif Alın',
+          benefit: 'iOS ve Android için kullanıcı dostu uygulamalarla sadık müşteri kitlesi oluşturur ve tekrar satışları artırır.'
+        },
+        {
+          name: 'IoT Çözümleri',
+          price: 'Teklif Alın',
+          benefit: 'Sensör, cihaz ve saha verilerini merkezi sisteme bağlayarak anlık izleme, erken uyarı ve uzaktan kontrol imkanı sunar.'
+        },
+        {
+          name: 'Kamera & Güvenlik Sistemleri',
+          price: 'Teklif Alın',
+          benefit: 'IP kamera, NVR, uzaktan izleme, geçiş kontrol ve alarm çözümleriyle işletme güvenliğini ve saha denetimini sağlar.'
+        }
+      ];
       el.myCompanyName.value = state.companyName;
       el.myCompanyDesc.value = state.companyDesc;
+      saveProfile();
       syncAiUi();
       renderServices();
+      if (notify) {
+        showToast('ETK Yazılım 10 hizmet kategorisinin tamamı yüklendi!', 'success');
+      }
     }
 
     function saveProfile() {
@@ -623,6 +694,27 @@
     el.myCompanyName.addEventListener('input', () => {
       state.companyName = el.myCompanyName.value;
       saveProfile();
+    });
+    el.myCompanyDesc.addEventListener('input', () => {
+      state.companyDesc = el.myCompanyDesc.value;
+      saveProfile();
+    });
+
+    // Manuel "+ Hizmet Ekle" butonu tamiri
+    el.addServiceBtn.addEventListener('click', () => {
+      state.services.push({
+        name: '',
+        price: '',
+        benefit: ''
+      });
+      saveProfile();
+      renderServices();
+      showToast('Yeni hizmet satırı eklendi. Bilgileri doldurabilirsin.', 'info');
+    });
+
+    // "Örnek Şablon Yükle" butonu -> ETK Yazılım şablonunu yükler
+    el.loadSampleBtn.addEventListener('click', () => {
+      applyEtkYazilimTemplate(true);
     });
     el.myCompanyDesc.addEventListener('input', () => {
       state.companyDesc = el.myCompanyDesc.value;
